@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>News – AMES</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
     body{font-family:Poppins,sans-serif;background:#f2f4f7;margin:0;color:#222;}
 
@@ -12,10 +13,47 @@
     nav a { text-decoration: none; color: #003366; font-weight: 600; transition: 0.3s; }
     nav a:hover { color: #0078c8; }
 
-    h1{text-align:center;color:#003366;margin:40px 20px 20px;}
-    .card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.08);max-width:900px;margin:20px auto 40px;}
+    h1{text-align:center;color:#003366;margin:40px 20px 10px;}
+    .intro { text-align: center; color: #555; margin: 0 16px 20px; }
+
+    /* ---------- Timeline ---------- */
+    .timeline { max-width: 900px; margin: 0 auto; padding: 0 16px; position: relative; }
+    .year { color: #003366; font-weight: 700; font-size: 1.4rem; margin: 30px 0 12px; display: flex; align-items: center; gap: 12px; }
+    .year::after { content: ""; flex: 1; height: 2px; background: #d6e2ef; }
+
+    .news { background: #fff; border-radius: 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); margin-bottom: 22px; overflow: hidden; border-left: 5px solid #0078c8; }
+    .news-body { padding: 20px 24px; }
+    .news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-bottom: 8px; font-size: .82rem; }
+    .news-date { font-weight: 700; color: #0078c8; }
+    .news-tag { background: #eef4fa; color: #003366; font-weight: 600; padding: 2px 10px; border-radius: 20px; }
+    .news-tag.award { background: #fff4d6; color: #8a5a00; }
+    .news-tag.grad { background: #e8f5ef; color: #1b6e45; }
+    .news h2 { margin: 0 0 10px; color: #003366; font-size: 1.2rem; line-height: 1.4; }
+    .news p { margin: 0 0 10px; line-height: 1.7; }
+    .news ul { margin: 0 0 10px; padding-left: 20px; line-height: 1.7; }
+
+    .news-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 8px; margin: 14px 0 4px; }
+    .news-photos a { display: block; border-radius: 10px; overflow: hidden; background: #f2f4f7; }
+    .news-photos img { width: 100%; height: 240px; object-fit: cover; display: block; transition: transform .3s; }
+    .news-photos.contain img { object-fit: contain; background: #fff; }
+    .news-photos a:hover img { transform: scale(1.03); }
+
+    .source { display: inline-flex; align-items: center; gap: 6px; font-size: .85rem; font-weight: 600; color: #0a66c2; text-decoration: none; margin-top: 4px; }
+    .source:hover { text-decoration: underline; }
+    .source.fb { color: #1877f2; }
+    .credit { font-size: .82rem; color: #777; }
+
+    .fb-embed { margin: 14px 0 4px; display: flex; justify-content: center; }
+    .fb-embed iframe { width: 100%; max-width: 500px; height: 600px; border: none; overflow: hidden; border-radius: 10px; }
 
     footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
+
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; gap: 10px 18px; }
+      .news-body { padding: 16px 16px; }
+      .news-photos img { height: 200px; }
+      .fb-embed iframe { height: 560px; }
+    }
   </style>
 </head>
 <body>
@@ -30,12 +68,178 @@
   </nav>
 
   <h1>News</h1>
-  <div class="card">
-    <p>Latest announcements and updates.</p>
+  <p class="intro">Latest announcements and updates from the AMES group.</p>
+
+  <div class="timeline">
+
+    <!-- ===================== 2026 ===================== -->
+    <div class="year">2026</div>
+
+    <article class="news" id="evse-tops-2026">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">27 September 2026</span><span class="news-tag award"><i class="fa-solid fa-trophy"></i> Award</span><span class="news-tag">Student project</span></div>
+        <h2>Homegrown EVSE team wins 2nd Place for Best Project</h2>
+        <p>
+          The Team Oriented Project Study (TOPS) team behind <em>“Design and Implementation of a Standard-Compliant
+          Homegrown EVSE”</em> has completed their project and was awarded <strong>2nd Place for Best Project</strong>.
+          Supervised by Assoc. Prof. Ts. Dr. M. Mawardi Saari, the Dual Degree Programme students designed and built the
+          charger from schematic and PCB layout to firmware, enclosure assembly, and testing:
+        </p>
+        <ul>
+          <li><strong>Embedded control:</strong> microcontroller firmware for the Control Pilot state machine that manages communication between the EVSE and the vehicle.</li>
+          <li><strong>Protection and safety:</strong> monitoring and fault detection for AC/DC leakage current, overvoltage, undervoltage, and overcurrent.</li>
+          <li><strong>Testing and validation:</strong> practical fault tests to verify the protection functions and overall operation.</li>
+        </ul>
+        <p>Read more about the charger on our <a href="projects.html#evse">EVSE project page</a>.</p>
+        <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7509983685031497728/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> Original post by team leader Chun Keat Elek</a>
+      </div>
+    </article>
+
+    <article class="news" id="illuminating-stem-2026">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">23 September 2026</span><span class="news-tag">Community outreach</span></div>
+        <h2>ILLUMINATING STEM: bringing wireless power transfer to schools in FELDA Selancar</h2>
+        <p>
+          FTKEE UMPSA held the programme <em>“ILLUMINATING STEM: Introduction to Wireless Power Transfer for
+          School-Level Engagement”</em> at SMK Perwira Jaya, Selancar, Rompin. Funded under grant CDU250109 and led by
+          Assoc. Prof. Ts. Dr. Mohd Mawardi Saari, the programme gave students an interactive, hands-on introduction to
+          science, technology, engineering, and mathematics.
+        </p>
+        <p>
+          Students from SMK Perwira Jaya and four other primary and secondary schools around FELDA Selancar explored
+          exhibits and activities on wireless power transfer, drones, robotics, underwater robotics, residential wiring
+          with IoT, and telescopes, alongside a reading corner and an FTKEE programme booth.
+        </p>
+        <div class="fb-embed">
+          <iframe data-fb-href="https://www.facebook.com/FTKEEUMPSA/posts/pfbid0ojVW5rxckMJNozLZbEw7vH8sC8kPRN6qpsfF92ziDN5JePgm83b5fgXnUL8v3vsAl" title="FTKEE UMPSA Facebook post about ILLUMINATING STEM" scrolling="no" frameborder="0" loading="lazy" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+        </div>
+        <a class="source fb" href="https://www.facebook.com/FTKEEUMPSA/posts/pfbid0ojVW5rxckMJNozLZbEw7vH8sC8kPRN6qpsfF92ziDN5JePgm83b5fgXnUL8v3vsAl" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Full post on FTKEE UMPSA's Facebook page (Malay)</a>
+      </div>
+    </article>
+
+    <article class="news" id="okayama-visit-2026">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">2 April 2026</span><span class="news-tag">International collaboration</span></div>
+        <h2>Okayama University visits UMPSA</h2>
+        <p>
+          Prof. Toshihiko Kiwa visited UMPSA as a representative of Okayama University, Japan, to discuss international
+          collaboration and joint research opportunities, and delivered a seminar. The visit continues the close
+          collaboration between Okayama University and our group: Assoc. Prof. Mohd Mawardi Saari is an Okayama
+          University alumnus.
+        </p>
+        <a class="source" href="https://www.linkedin.com/feed/update/urn:li:activity:7445437347007098880/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> Original post by Prof. Toshihiko Kiwa, with photos</a>
+      </div>
+    </article>
+
+    <!-- ===================== 2025 ===================== -->
+    <div class="year">2025</div>
+
+    <article class="news" id="graduation-2025">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">8 November 2025</span><span class="news-tag grad"><i class="fa-solid fa-graduation-cap"></i> Graduation</span></div>
+        <h2>Congratulations to Dr. Mohd Aufa Hadi on his PhD graduation</h2>
+        <p>
+          Dr. Mohd Aufa Hadi's research developed magnetic permeability perturbation techniques to improve the
+          sensitivity of defect detection in electromagnetic non-destructive testing. We wish him all the best in his
+          future endeavours.
+        </p>
+        <div class="news-photos contain">
+          <a href="images/news/2025-graduation.jpg" target="_blank"><img src="images/news/2025-graduation.jpg" alt="Dr. Mohd Aufa Hadi in graduation robes with family and his supervisor" loading="lazy"></a>
+        </div>
+        <a class="source" href="https://www.linkedin.com/posts/m-mawardi-saari-319bbb84_congratulations-to-dr-mohd-aufa-hadi-share-7392966758724296704-hEN1/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> View on LinkedIn</a>
+      </div>
+    </article>
+
+    <!-- ===================== 2024 ===================== -->
+    <div class="year">2024</div>
+
+    <article class="news" id="graduation-2024">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">1 November 2024</span><span class="news-tag grad"><i class="fa-solid fa-graduation-cap"></i> Graduation</span></div>
+        <h2>Congratulations to Dr. Zulkifly and Dr. Nurul Ain on their PhD graduation</h2>
+        <p>
+          Dr. Zulkifly developed wireless power transfer systems for photocatalytic reactors, contributing to energy
+          efficiency and sustainability. Dr. Nurul Ain's research improved multi-orientation defect detection in
+          electromagnetic non-destructive testing. We wish them both every success.
+        </p>
+        <div class="news-photos contain">
+          <a href="images/news/2024-graduation.jpg" target="_blank"><img src="images/news/2024-graduation.jpg" alt="Dr. Zulkifly and Dr. Nurul Ain in graduation robes with their supervisor" loading="lazy"></a>
+        </div>
+        <a class="source" href="https://www.linkedin.com/posts/m-mawardi-saari-319bbb84_congratulations-to-dr-zulkifly-and-dr-share-7258144997042970624-wzN7/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> View on LinkedIn</a>
+      </div>
+    </article>
+
+    <article class="news" id="vacuumschmelze-training-2024">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">25 July 2024</span><span class="news-tag">Industry training</span></div>
+        <h2>Training completed: LC resonant-based iron-cross evaluation using LabVIEW</h2>
+        <p>
+          We completed our in-house training course <em>“LC Resonant-Based Iron-Cross Evaluation Using LabVIEW”</em>
+          for participants from Vacuumschmelze Pekan. The course covered the theory of electromagnetism and iron
+          cross-section measurement techniques, followed by hands-on work with LC resonance circuits, data acquisition
+          using microcontrollers, and LabVIEW programming.
+        </p>
+        <div class="news-photos">
+          <a href="images/news/2024-vac-training.jpg" target="_blank"><img src="images/news/2024-vac-training.jpg" alt="Training participants and instructors standing in front of a projected presentation" loading="lazy"></a>
+        </div>
+        <a class="source" href="https://www.linkedin.com/posts/m-mawardi-saari-319bbb84_trainingsuccess-electromagnetism-labview-ugcPost-7222163765843148800-rF_b/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> View on LinkedIn</a>
+      </div>
+    </article>
+
+    <article class="news" id="mte-2024">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">25 February 2024</span><span class="news-tag award"><i class="fa-solid fa-medal"></i> Gold Award</span><span class="news-tag">Exhibition</span></div>
+        <h2>Fluidized Wireless LED Reactor showcased at Malaysia Technology Expo 2024</h2>
+        <p>
+          We showcased our prototype, the <strong>Fluidized Wireless LED Reactor</strong>, at the Malaysia Technology
+          Expo (MTE2024), held 22–24 February 2024 at the World Trade Centre, Kuala Lumpur, and received a Gold Award.
+          The project has involved our PhD student Dr. Zulkifly Aziz, collaborators led by Prof. Ir. Dr. Chin Sim Yee,
+          and many undergraduate students since 2019. Thank you to the Research Management Center UMPSA and FTKEE UMPSA
+          for their support.
+        </p>
+        <div class="news-photos">
+          <a href="images/news/2024-mte-1.jpg" target="_blank"><img src="images/news/2024-mte-1.jpg" alt="Two researchers beside the reactor prototype at the exhibition booth" loading="lazy"></a>
+          <a href="images/news/2024-mte-2.jpg" target="_blank"><img src="images/news/2024-mte-2.jpg" alt="MTE2024 Gold Award medal and certificates" loading="lazy"></a>
+          <a href="images/news/2024-mte-3.jpg" target="_blank"><img src="images/news/2024-mte-3.jpg" alt="UMPSA team group photo at the MTE2024 booth" loading="lazy"></a>
+        </div>
+        <p class="credit">See the reactor on our <a href="projects.html#instrumentation">Projects page</a>.</p>
+        <a class="source" href="https://www.linkedin.com/posts/m-mawardi-saari-319bbb84_mte2024-ugcPost-7167533749553782785-lhxC/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> View on LinkedIn</a>
+      </div>
+    </article>
+
+    <!-- ===================== 2022 ===================== -->
+    <div class="year">2022</div>
+
+    <article class="news" id="okayama-talk-2022">
+      <div class="news-body">
+        <div class="news-meta"><span class="news-date">2 February 2022</span><span class="news-tag">Invited talk</span></div>
+        <h2>Invited talk at the 13th International Symposium, Okayama University</h2>
+        <p>
+          Dr. Mohd Mawardi Saari delivered a talk on <em>“Characterization Techniques of Magnetic Nanoparticles:
+          Instrumentation &amp; Magnetic Properties Extraction”</em> at the 13th International Symposium for Future
+          Technology Creating Better Human Health and Society, held online on 3–4 February 2022 by Okayama University,
+          Japan.
+        </p>
+        <div class="news-photos contain">
+          <a href="images/news/2022-okayama-talk.jpg" target="_blank"><img src="images/news/2022-okayama-talk.jpg" alt="Poster for the 13th International Symposium, Okayama University, 3–4 February 2022" loading="lazy"></a>
+        </div>
+        <a class="source" href="https://www.linkedin.com/posts/m-mawardi-saari-319bbb84_assalamualaikum-and-good-day-i-will-deliver-share-6894468714880749568-jIdV/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin"></i> View on LinkedIn</a>
+      </div>
+    </article>
+
   </div>
 
   <footer>
     © 2025 Advanced Metrology and Sensing Group (AMES)
   </footer>
+
+  <script>
+    // Facebook's embed has a fixed width, so request it at the width that fits this screen.
+    document.querySelectorAll('iframe[data-fb-href]').forEach(f => {
+      const w = Math.max(180, Math.min(500, Math.floor(f.getBoundingClientRect().width)));
+      f.src = 'https://www.facebook.com/plugins/post.php?href=' + encodeURIComponent(f.dataset.fbHref) +
+              '&show_text=true&width=' + w;
+    });
+  </script>
 </body>
 </html>
