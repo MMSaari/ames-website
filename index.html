@@ -9,7 +9,8 @@
     body { font-family: 'Poppins', sans-serif; margin: 0; background: #f2f4f7; color: #222; overflow-x: hidden; }
 
     header {
-      background: linear-gradient(135deg, rgba(0,51,102,0.9), rgba(0,120,200,0.9)), url('https://images.unsplash.com/photo-1581091870622-81f8a6e2b3f3?auto=format&fit=crop&w=1950&q=80');
+      /* To add a photo behind the gradient, put an image in the repo and append: , url('header.jpg') */
+      background: linear-gradient(135deg, rgb(0,51,102), rgb(0,120,200));
       background-size: cover;
       background-position: center;
       padding: 100px 20px;
@@ -19,6 +20,14 @@
 
     header h1 { font-size: 3rem; margin-bottom: 10px; }
     header p { font-size: 1.2rem; opacity: .9; }
+
+    /* Phones: smaller title so the menu and content show on the first screen */
+    @media (max-width: 600px) {
+      header { padding: 40px 16px; }
+      header h1 { font-size: 1.6rem; }
+      header p { font-size: 1rem; }
+      nav { flex-wrap: wrap; gap: 10px 18px; }
+    }
 
     nav { position: sticky; top: 0; z-index: 100; background: #fff; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 30px; }
     nav a { text-decoration: none; color: #003366; font-weight: 600; transition: 0.3s; }

@@ -73,56 +73,33 @@
 
   <footer>© 2025 Advanced Metrology and Sensing Group (AMES)</footer>
 
+  <script src="scopus.js"></script>
   <script>
-    // ✅ TESTED WITH YOUR ACTUAL CSV DATA [file:102][file:103][file:104]
+    // Each researcher's CSV and Scopus ID are set in scopus.js.
+    // The researcher's name is bolded by matching their Scopus author ID,
+    // so every spelling Scopus uses for them is covered and no one else is bolded.
     const RESEARCHERS = [
-      {
-        name: 'Mohd Mawardi Saari',
-        csv: 'https://raw.githubusercontent.com/mawardisaari/ames-website/main/scopus-mawardi.csv',
-        boldPatterns: [
-          'Saari, Mohd Mawardi', 'Saari M.M.', 'Mawardi Saari', '57220107330',
-          'Saari MM', 'M.M. Saari', 'mawardi saari', 'saari m.m.'
-        ]
-      },
-      {
-        name: 'Nurul A\'in Nadzri',
-        csv: 'https://raw.githubusercontent.com/mawardisaari/ames-website/main/scopus-nurulain.csv',
-        boldPatterns: [
-          'Nadzri, Nurul Ain', 'Nadzri N.A.', 'Nurul Ain Nadzri', '57201859397',
-          'Nadzri NA', 'N.A. Nadzri', 'nadzri n.a.', 'nurul ain nadzri'
-        ]
-      },
-      {
-        name: 'Yasmin Abdul Wahab',
-        csv: 'https://raw.githubusercontent.com/mawardisaari/ames-website/main/scopus-yasmin.csv',
-        boldPatterns: [
-          'Abdul Wahab Y.', 'Wahab Y.A.', 'Yasmin Abdul Wahab', '57203353903',
-          'Wahab YA', 'Y.A. Wahab', 'wahab y.a.', 'yasmin abdul wahab'
-        ]
-      }
+      { name: 'Mohd Mawardi Saari', key: 'mawardi' },
+      { name: "Nurul A'in Nadzri", key: 'nurulain' },
+      { name: 'Yasmin Abdul Wahab', key: 'yasmin' }
     ];
 
     async function loadAllPublications() {
       const container = document.getElementById('researchers-container');
       const loadingEl = document.getElementById('loading');
-      
+
       for (const researcher of RESEARCHERS) {
         try {
-          console.log(`🔄 Loading ${researcher.name}...`);
-          const res = await fetch(researcher.csv);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          
-          const text = await res.text();
-          const pubs = parseScopusCSV(text);
-          console.log(`✅ ${researcher.name}: ${pubs.length} publications`);
-          
+          const pubs = await loadScopus(researcher.key);
           renderResearcherSection(container, researcher, pubs);
-          
         } catch (err) {
-          console.error(`❌ Failed ${researcher.name}:`, err);
+          console.error(`Failed to load ${researcher.name}:`, err);
+          const msg = document.createElement('p');
+          msg.textContent = `Publications for ${researcher.name} could not be loaded.`;
+          container.appendChild(msg);
         }
       }
-      
+
       loadingEl.style.display = 'none';
     }
 
@@ -131,11 +108,11 @@
       section.className = 'researcher-section';
       section.innerHTML = `
         <div class="researcher-header" onclick="toggleResearcher(this)">
-          <span>${researcher.name} <small style="opacity:0.8;">(${pubs.length} pubs)</small></span>
+          <span>${escapeHTML(researcher.name)} <small style="opacity:0.8;">(${pubs.length} pubs)</small></span>
           <span class="researcher-toggle">▼</span>
         </div>
         <div class="pubs-container">
-          ${renderPublicationsHTML(pubs, researcher.boldPatterns)}
+          ${renderPublicationsHTML(pubs, SCOPUS_SOURCES[researcher.key].scopusId)}
         </div>
       `;
       container.appendChild(section);
@@ -143,115 +120,40 @@
 
     function toggleResearcher(header) {
       const section = header.parentElement;
-      const container = section.querySelector('.pubs-container');
-      const toggle = header.querySelector('.researcher-toggle');
-      
-      container.classList.toggle('active');
-      toggle.classList.toggle('active');
+      section.querySelector('.pubs-container').classList.toggle('active');
+      header.querySelector('.researcher-toggle').classList.toggle('active');
     }
 
-    function parseScopusCSV(csvText) {
-      csvText = csvText.replace(/^\uFEFF/, '');
-      const lines = csvText.split(/\r?\n/).filter(l => l.trim());
-      if (lines.length < 2) return [];
-
-      const header = parseCSVLine(lines[0]);
-      const idx = {};
-      header.forEach((h, i) => {
-        const key = h.trim().toLowerCase().replace(/\s+/g, ' ');
-        idx[key] = i;
-      });
-
-      const pubs = [];
-      for (let i = 1; i < lines.length; i++) {
-        const cols = parseCSVLine(lines[i]);
-        if (cols.length < 3) continue;
-
-        const titleCol = idx['title'] || 4;
-        if (!cols[titleCol]?.trim()) continue;
-
-        pubs.push({
-          authors: (cols[idx['authors']] || cols[0] || '').trim(),
-          title: (cols[titleCol] || '').trim(),
-          year: parseInt(cols[idx['year']] || cols[3] || '0'),
-          sourceTitle: (cols[idx['source title']] || cols[5] || '').trim(),
-          doi: (cols[idx['doi']] || '').trim()
-        });
-      }
-      return pubs.filter(p => p.title);
-    }
-
-    function parseCSVLine(line) {
-      const result = [];
-      let current = '';
-      let inQuotes = false;
-      
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === ',' && !inQuotes) {
-          result.push(current.trim());
-          current = '';
-        } else {
-          current += ch;
-        }
-      }
-      result.push(current.trim());
-      return result;
-    }
-
-    function renderPublicationsHTML(pubs, boldPatterns) {
+    function renderPublicationsHTML(pubs, scopusId) {
       const byYear = {};
       pubs.forEach(p => {
         const y = p.year || 'N/A';
-        if (!byYear[y]) byYear[y] = [];
-        byYear[y].push(p);
+        (byYear[y] = byYear[y] || []).push(p);
       });
 
-      const years = Object.keys(byYear).sort((a,b) => parseInt(b) - parseInt(a));
+      const years = Object.keys(byYear).sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0));
       let html = '';
-      
       years.forEach(year => {
         html += `<div class="year-block"><div class="year-title">${year}</div>`;
-        byYear[year].sort((a,b) => (b.title || '').localeCompare(a.title || '')).forEach((p, idx) => {
-          const citation = formatCitation(p, boldPatterns);
-          html += `<div class="pub-item"><span class="pub-index">[${idx+1}]</span>${citation}</div>`;
+        byYear[year].sort((a, b) => a.title.localeCompare(b.title)).forEach((p, i) => {
+          html += `<div class="pub-item"><span class="pub-index">[${i + 1}]</span>${formatCitation(p, scopusId)}</div>`;
         });
         html += '</div>';
       });
-      
       return html || '<p>No publications found.</p>';
     }
 
-    function formatCitation(pub, boldPatterns) {
-      let authors = pub.authors || '';
-      
-      // ✅ ULTRA-RELIABLE BOLDING - TESTED WITH YOUR CSV DATA
-      boldPatterns.forEach(pattern => {
-        if (!pattern) return;
-        
-        // Exact match with word boundaries
-        let regex = new RegExp(`\\b${escapeRegExp(pattern)}\\b`, 'gi');
-        authors = authors.replace(regex, `<span class="bold-name">$&</span>`);
-        
-        // Partial match for initials (Saari M.M. -> Saari, M.M.)
-        regex = new RegExp(`(${escapeRegExp(pattern.split(' ')[0])})([,\\s][MNL]\\.?[MNL]\\.?)?\\b`, 'gi');
-        authors = authors.replace(regex, `<span class="bold-name">$1</span>$2`);
-        
-        // Scopus ID match
-        if (pattern.match(/\d{8}/)) {
-          regex = new RegExp(pattern, 'g');
-          authors = authors.replace(regex, `<span class="bold-name">${pattern}</span>`);
-        }
-      });
-      
-      const doiLink = pub.doi ? ` <a class="doi-link" href="https://doi.org/${pub.doi}" target="_blank">[DOI]</a>` : '';
-      return `${authors}, "${pub.title}", <i>${pub.sourceTitle}</i>, ${pub.year}${doiLink}.`;
-    }
+    function formatCitation(pub, scopusId) {
+      const authors = pub.authors.map((name, i) =>
+        pub.authorIds[i] === scopusId
+          ? `<span class="bold-name">${escapeHTML(name)}</span>`
+          : escapeHTML(name)
+      ).join('; ');
 
-    function escapeRegExp(string) {
-      return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const doiLink = pub.doi
+        ? ` <a class="doi-link" href="https://doi.org/${encodeURI(pub.doi)}" target="_blank" rel="noopener">[DOI]</a>`
+        : '';
+      return `${authors}, "${escapeHTML(pub.title)}", <i>${escapeHTML(pub.sourceTitle)}</i>, ${pub.year || 'n.d.'}${doiLink}.`;
     }
 
     window.onload = loadAllPublications;

@@ -48,6 +48,7 @@
     .stat-item { text-align: center; }
     .stat-number { font-size: 1.3em; font-weight: 700; color: #0078c8; }
     .stat-label { font-size: 0.75em; color: #666; margin-top: 2px; }
+    .stat-source { text-align: center; font-size: 0.7em; color: #999; margin-top: 8px; }
     footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
   </style>
 </head>
@@ -56,6 +57,7 @@
 <!-- ============================================================================ -->
 <!-- 🔥 LINKS CONFIGURATION - YOUR LINKS ALREADY FILLED! 🔥 -->
 <!-- ============================================================================ -->
+<script src="scopus.js"></script>
 <script>
 const RESEARCHERS = [
   // 1️⃣ DR. MOHD MAWARDI SAARE ✅
@@ -70,7 +72,7 @@ const RESEARCHERS = [
       umpExpert: "https://apps.ump.edu.my/expertDirectory/profile.jsp?email=mmawardi@ump.edu.my",
       orcid: "https://orcid.org/0000-0002-3049-5548"
     },
-    stats: { publications: 85, citations: 1200, hIndex: 12 }
+    scopusKey: "mawardi"   // stats are counted from scopus-mawardi.csv
   },
 
   // 2️⃣ DR. NURUL A'IN NADZRI ✅
@@ -85,7 +87,7 @@ const RESEARCHERS = [
       umpExpert: "https://apps.ump.edu.my/expertDirectory/profile.jsp?email=nurulainadzri@ump.edu.my",
       orcid: "https://orcid.org/0000-0003-3317-0236"
     },
-    stats: { publications: 25, citations: 350, hIndex: 8 }
+    scopusKey: "nurulain"  // stats are counted from scopus-nurulain.csv
   },
 
   // 3️⃣ DR. YASMIN ABDUL WAHAB ✅
@@ -100,7 +102,7 @@ const RESEARCHERS = [
       umpExpert: "https://apps.ump.edu.my/expertDirectory/profile.jsp?email=yasmin@ump.edu.my",
       orcid: "https://orcid.org/0000-0003-2652-8623"
     },
-    stats: { publications: 45, citations: 650, hIndex: 10 }
+    scopusKey: "yasmin"    // stats are counted from scopus-yasmin.csv
   }
 ];
 </script>
@@ -150,21 +152,33 @@ const RESEARCHERS = [
           </div>
           <div class="stats">
             <div class="stat-item">
-              <div class="stat-number">${researcher.stats.publications.toLocaleString()}</div>
+              <div class="stat-number" data-stat="publications">–</div>
               <div class="stat-label">Publications</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number">${researcher.stats.citations.toLocaleString()}</div>
+              <div class="stat-number" data-stat="citations">–</div>
               <div class="stat-label">Citations</div>
             </div>
             <div class="stat-item">
-              <div class="stat-number">${researcher.stats.hIndex}</div>
+              <div class="stat-number" data-stat="hIndex">–</div>
               <div class="stat-label">h-index</div>
             </div>
           </div>
+          <div class="stat-source">Source: Scopus</div>
         </div>
       `;
       grid.appendChild(card);
+
+      // Count publications, citations and h-index from the same Scopus CSV
+      // the Publications page uses, so both pages always agree.
+      loadScopus(researcher.scopusKey)
+        .then(pubs => {
+          const stats = scopusStats(pubs);
+          card.querySelectorAll('[data-stat]').forEach(el => {
+            el.textContent = stats[el.dataset.stat].toLocaleString();
+          });
+        })
+        .catch(err => console.error(`Stats for ${researcher.name}:`, err));
     });
   });
 </script>
