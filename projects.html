@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Projects – AMES</title>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
   <style>
     body { font-family:Poppins,sans-serif;background:#f2f4f7;margin:0;color:#222; }
 
@@ -15,7 +16,45 @@
     h1 { text-align:center;color:#003366;margin:40px 20px 20px; }
     .card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.08);max-width:900px;margin:20px auto 40px;}
 
+    /* ---------- Project: SNNLS ---------- */
+    .project { max-width: 900px; margin: 20px auto 40px; padding: 0 16px; }
+    .project-hero {
+      background: linear-gradient(135deg, #003366, #0078c8);
+      color: #fff; border-radius: 14px 14px 0 0; padding: 28px 28px 24px;
+    }
+    .project-tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; background: rgba(255,255,255,.18); padding: 4px 10px; border-radius: 20px; margin-bottom: 12px; }
+    .project-hero h2 { margin: 0 0 8px; font-size: 1.6rem; line-height: 1.3; }
+    .project-hero p { margin: 0; opacity: .92; }
+    .project-body { background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); padding: 8px 28px 28px; }
+    .project-body h3 { color: #003366; margin: 28px 0 10px; font-size: 1.15rem; }
+    .project-body p, .project-body li { line-height: 1.7; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 16px 0 8px; padding: 0; list-style: none; counter-reset: step; }
+    .steps li { counter-increment: step; background: #f5f8fc; border: 1px solid #dce6f2; border-radius: 12px; padding: 16px; line-height: 1.5; font-size: .92rem; }
+    .steps li::before { content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #0078c8; color: #fff; font-weight: 700; margin-bottom: 8px; }
+    .steps strong { display: block; color: #003366; margin-bottom: 4px; }
+
+    .eq { background: #f8f9fb; border-left: 4px solid #0078c8; border-radius: 6px; padding: 12px 16px; margin: 12px 0; font-family: 'Cambria Math', 'Times New Roman', serif; font-size: 1.08rem; overflow-x: auto; white-space: nowrap; }
+    .eq-note { font-size: .88rem; color: #555; }
+
+    .methods { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: .92rem; }
+    .methods th, .methods td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e6eaf0; vertical-align: top; }
+    .methods th { background: #f5f8fc; color: #003366; }
+    .methods tr.highlight td { background: #eef6fd; font-weight: 600; }
+
+    .resource-links { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+    .resource-links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px; border: 1px solid #dee2e6; background: #f8f9fa; color: #003366; text-decoration: none; font-weight: 600; font-size: .9rem; transition: .2s; }
+    .resource-links a:hover { background: #0078c8; color: #fff; border-color: #0078c8; }
+
+    .citation { background: #f8f9fb; border-radius: 10px; padding: 14px 16px; font-size: .9rem; line-height: 1.6; }
+
     footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
+
+    @media (max-width: 600px) {
+      nav { flex-wrap: wrap; gap: 10px 18px; }
+      .project-hero, .project-body { padding-left: 18px; padding-right: 18px; }
+      .project-hero h2 { font-size: 1.3rem; }
+    }
   </style>
 </head>
 <body>
@@ -30,9 +69,97 @@
   </nav>
 
   <h1>Projects</h1>
-  <div class="card">
-    <p>Project details coming soon.</p>
-  </div>
+
+  <!-- ===================== Project: SNNLS ===================== -->
+  <article class="project" id="snnls">
+    <div class="project-hero">
+      <span class="project-tag">Magnetic nanoparticles · Open-source software</span>
+      <h2>SNNLS: Hydrodynamic Size Distribution from AC Susceptibility</h2>
+      <p>Spline-Regularized Non-Negative Least Squares, a model-free way to recover the hydrodynamic size distribution of magnetic nanoparticles from AC susceptibility measurements.</p>
+    </div>
+
+    <div class="project-body">
+      <h3>The problem</h3>
+      <p>
+        When magnetic nanoparticles are suspended in a liquid, their response to an alternating magnetic field
+        depends on how fast they can rotate, a process called Brownian relaxation. Larger particles rotate more
+        slowly, so the frequency spectrum of the AC susceptibility carries information about the particles'
+        hydrodynamic size. Real samples contain a <em>mix</em> of sizes, and the measured spectrum is the sum of
+        all their contributions. Recovering the size distribution from it is an ill-posed inverse problem:
+        small amounts of noise can produce large, unphysical swings in the answer.
+      </p>
+      <p>
+        A common workaround is to assume the distribution has a fixed shape, usually lognormal. That fails when
+        the sample has two populations or an irregular shape. SNNLS avoids assuming a shape, while still
+        producing a smooth, physically meaningful result.
+      </p>
+
+      <h3>The physical model</h3>
+      <p>Each particle of hydrodynamic diameter <i>D</i><sub>H</sub> relaxes with the Brownian time constant</p>
+      <div class="eq">τ<sub>B</sub> = 3η<i>V</i><sub>H</sub> / (<i>k</i><sub>B</sub><i>T</i>), &nbsp;&nbsp; <i>V</i><sub>H</sub> = π<i>D</i><sub>H</sub><sup>3</sup>/6</div>
+      <p>and contributes a Debye-type response to the real (χ′) and imaginary (χ″) parts of the susceptibility:</p>
+      <div class="eq">χ′(ω) = χ<sub>∞</sub> + (1 − χ<sub>∞</sub>) / (1 + (ωτ<sub>B</sub>)<sup>2</sup>)<br>χ″(ω) = (1 − χ<sub>∞</sub>) ωτ<sub>B</sub> / (1 + (ωτ<sub>B</sub>)<sup>2</sup>)</div>
+      <p class="eq-note">η: carrier viscosity, <i>k</i><sub>B</sub>: Boltzmann constant, <i>T</i>: temperature, ω = 2π<i>f</i>, χ<sub>∞</sub>: high-frequency susceptibility.</p>
+      <p>The measured spectrum is the size-weighted sum of these responses over the distribution <i>P</i>(<i>D</i><sub>H</sub>).</p>
+
+      <h3>How SNNLS works</h3>
+      <p>
+        Instead of solving for a value in every size bin, SNNLS writes the distribution as a combination of
+        smooth B-spline basis functions, with knots spaced logarithmically across the size range:
+      </p>
+      <div class="eq"><i>P</i>(<i>D</i><sub>H</sub>) = Σ<sub><i>k</i></sub> <i>c</i><sub><i>k</i></sub> <i>B</i><sub><i>k</i></sub>(<i>D</i><sub>H</sub>), &nbsp;&nbsp; with <i>c</i><sub><i>k</i></sub> ≥ 0</div>
+      <p>
+        Because the splines are smooth, the result is smooth without adding a separate penalty term; the
+        non-negativity constraint keeps it physically valid. The coefficients are found with a non-negative
+        least squares fit to the real and imaginary spectra together.
+      </p>
+      <ol class="steps">
+        <li><strong>Measure</strong>χ′ and χ″ across a wide frequency range (the examples use 10 Hz to 1 MHz).</li>
+        <li><strong>Build the basis</strong>Log-spaced B-spline functions covering the size range (e.g. 10–200 nm).</li>
+        <li><strong>Model each basis</strong>Compute the Brownian response each spline function would produce.</li>
+        <li><strong>Fit</strong>Solve for non-negative spline weights that best match both χ′ and χ″.</li>
+        <li><strong>Reconstruct</strong>Sum the weighted splines to get the smooth size distribution.</li>
+      </ol>
+
+      <h3>Validation</h3>
+      <p>
+        The method was tested on synthetic AC susceptibility data with added noise, using two-population
+        (bimodal) size distributions: one where the two populations overlap closely, and one where they are well
+        separated with very different proportions. SNNLS was compared with three established approaches, using the
+        fit residual and the Jensen–Shannon divergence between the recovered and true distributions:
+      </p>
+      <table class="methods">
+        <thead><tr><th>Method</th><th>How it represents the distribution</th></tr></thead>
+        <tbody>
+          <tr class="highlight"><td>SNNLS (this work)</td><td>Non-negative combination of smooth B-splines; no shape assumed</td></tr>
+          <tr><td>Histogram NNLS</td><td>Independent non-negative value in each size bin</td></tr>
+          <tr><td>Tikhonov-regularized NNLS</td><td>Size bins with an added smoothness penalty</td></tr>
+          <tr><td>Lognormal fit</td><td>Assumes a fixed lognormal shape</td></tr>
+        </tbody>
+      </table>
+      <p>Full results are reported in the journal article below.</p>
+
+      <h3>Code and data</h3>
+      <p>
+        The complete MATLAB implementation is open source under the MIT License. It includes SNNLS, the three
+        comparison methods, and the synthetic data generator, so every result in the paper can be reproduced by
+        running <code>MainProgramFile.m</code>.
+      </p>
+      <div class="resource-links">
+        <a href="https://github.com/MMSaari/SNNLS-AC-Susceptibility" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Source code on GitHub</a>
+        <a href="https://doi.org/10.1016/j.measurement.2026.120979" target="_blank" rel="noopener"><i class="fa-solid fa-file-lines"></i> Journal article</a>
+        <a href="https://doi.org/10.5281/zenodo.18774474" target="_blank" rel="noopener"><i class="fa-solid fa-box-archive"></i> Zenodo archive (v1.0.0)</a>
+      </div>
+
+      <h3>How to cite</h3>
+      <div class="citation">
+        M. M. Saari, M. H. Sulaiman, N. A. Nadzri, K. Sakai, T. Kiwa,
+        "Estimation of hydrodynamic size distribution from AC susceptibility: A model-free approach using
+        spline-regularized non-negative least squares," <i>Measurement</i>, vol. 271, 120979, 2026.
+        doi: <a href="https://doi.org/10.1016/j.measurement.2026.120979" target="_blank" rel="noopener">10.1016/j.measurement.2026.120979</a>
+      </div>
+    </div>
+  </article>
 
   <footer>
     © 2025 Advanced Metrology and Sensing Group (AMES)
