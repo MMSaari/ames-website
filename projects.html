@@ -17,7 +17,7 @@
     .card{background:#fff;padding:20px;border-radius:14px;box-shadow:0 4px 20px rgba(0,0,0,0.08);max-width:900px;margin:20px auto 40px;}
 
     /* ---------- Project: SNNLS ---------- */
-    .project { max-width: 900px; margin: 20px auto 40px; padding: 0 16px; }
+    .project { max-width: 900px; margin: 20px auto 40px; padding: 0 16px; scroll-margin-top: 70px; }
     .project-hero {
       background: linear-gradient(135deg, #003366, #0078c8);
       color: #fff; border-radius: 14px 14px 0 0; padding: 28px 28px 24px;
@@ -53,6 +53,33 @@
 
     .citation { background: #f8f9fb; border-radius: 10px; padding: 14px 16px; font-size: .9rem; line-height: 1.6; }
 
+    /* ---------- Overview + research areas ---------- */
+    .intro { max-width: 900px; margin: 0 auto 10px; padding: 0 16px; text-align: center; color: #444; line-height: 1.7; }
+    .overview { max-width: 900px; margin: 20px auto 10px; padding: 0 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+    .overview a { display: block; background: #fff; border-radius: 12px; padding: 16px; text-decoration: none; color: #222; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-top: 4px solid #0078c8; transition: .2s; }
+    .overview a:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(0,51,102,0.12); }
+    .overview i { color: #0078c8; font-size: 1.3rem; }
+    .overview strong { display: block; color: #003366; margin: 8px 0 4px; line-height: 1.35; }
+    .overview span { font-size: .85rem; color: #666; line-height: 1.5; }
+
+    .area-hero { background: linear-gradient(135deg, #1d3557, #2a6f97); }
+    .area-hero.ndt { background: linear-gradient(135deg, #2b2d42, #3a6ea5); }
+    .area-hero.inst { background: linear-gradient(135deg, #22333b, #2a7f62); }
+    .themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+    .themes li { background: #eef4fa; color: #003366; border-radius: 20px; padding: 5px 12px; font-size: .85rem; font-weight: 600; line-height: 1.4; }
+    .grants { list-style: none; padding: 0; margin: 10px 0; }
+    .grants li { padding: 12px 14px 12px 44px; border-bottom: 1px solid #eef0f3; position: relative; line-height: 1.55; }
+    .grants li:last-child { border-bottom: none; }
+    .grants li::before { content: "\f0eb"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 14px; top: 13px; color: #0078c8; }
+    .partner { display: inline-block; margin-top: 4px; font-size: .8rem; font-weight: 600; color: #2a7f62; background: #e8f5ef; border-radius: 6px; padding: 2px 8px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 14px 0 6px; }
+    .gallery figure { margin: 0; background: #f8f9fb; border: 1px solid #e6eaf0; border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+    .gallery a { display: block; background: #fff; }
+    .gallery img { width: 100%; height: 180px; object-fit: contain; display: block; transition: transform .3s; }
+    .gallery a:hover img { transform: scale(1.03); }
+    .gallery figcaption { padding: 10px 12px; font-size: .84rem; color: #444; line-height: 1.5; border-top: 1px solid #e6eaf0; }
+
     footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
 
     @media (max-width: 600px) {
@@ -74,6 +101,17 @@
   </nav>
 
   <h1>Projects</h1>
+  <p class="intro">
+    Our work spans magnetic nanoparticle characterization, electromagnetic non-destructive testing, and
+    measurement instrumentation developed with industry partners.
+  </p>
+
+  <div class="overview">
+    <a href="#snnls"><i class="fa-solid fa-chart-area"></i><strong>SNNLS method</strong><span>Size distributions of magnetic nanoparticles from AC susceptibility</span></a>
+    <a href="#sensing"><i class="fa-solid fa-magnet"></i><strong>Magnetic Sensing &amp; Evaluation Devices</strong><span>Instruments for characterizing magnetic nanoparticles and fluids</span></a>
+    <a href="#ndt"><i class="fa-solid fa-magnifying-glass"></i><strong>Electromagnetic NDT</strong><span>Eddy current and magnetic flux leakage testing of steel</span></a>
+    <a href="#instrumentation"><i class="fa-solid fa-microchip"></i><strong>Magnetic Instrumentations</strong><span>Industry-driven measurement systems and devices</span></a>
+  </div>
 
   <!-- ===================== Project: SNNLS ===================== -->
   <article class="project" id="snnls">
@@ -269,6 +307,135 @@
         spline-regularized non-negative least squares," <i>Measurement</i>, vol. 271, 120979, 2026.
         doi: <a href="https://doi.org/10.1016/j.measurement.2026.120979" target="_blank" rel="noopener">10.1016/j.measurement.2026.120979</a>
       </div>
+    </div>
+  </article>
+
+  <!-- ===================== Area: Magnetic Sensing & Evaluation Devices ===================== -->
+  <article class="project" id="sensing">
+    <div class="project-hero area-hero">
+      <span class="project-tag">Research area</span>
+      <h2>Magnetic Sensing &amp; Evaluation Devices</h2>
+      <p>Measurement systems for characterizing magnetic nanoparticles and magnetic fluids.</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Magnetic nanoparticles, from a few nanometres up to about 100 nm, behave very differently depending on
+        their size and structure: superparamagnetic, single-domain or multi-domain, and single-core or
+        multi-core. We build dedicated instruments to measure their magnetic response, including AC
+        susceptibility systems that record the real and imaginary susceptibility across frequency, together
+        with custom sensing electronics, pick-up coils, and data acquisition software.
+      </p>
+      <ul class="themes">
+        <li>AC susceptibility</li>
+        <li>Magnetic nanoparticles</li>
+        <li>Magnetic fluids</li>
+        <li>Harmonic signals</li>
+        <li>Instrumentation amplifiers &amp; signal acquisition</li>
+      </ul>
+      <div class="gallery">
+        <figure><a href="images/projects/acs-instrument.jpg" target="_blank"><img src="images/projects/acs-instrument.jpg" alt="Enclosed AC susceptibility measurement instrument with a sample vial and sample rack" loading="lazy"></a>
+          <figcaption>AC susceptibility measurement instrument, with the sample holder and vials.</figcaption></figure>
+        <figure><a href="images/projects/acs-susceptibility-plot.jpg" target="_blank"><img src="images/projects/acs-susceptibility-plot.jpg" alt="Graph of normalized real and imaginary susceptibility against frequency for several sample concentrations" loading="lazy"></a>
+          <figcaption>Measured real and imaginary susceptibility vs. frequency (10 Hz–100 kHz) for samples prepared at different concentrations (0–80 wt/V %).</figcaption></figure>
+        <figure><a href="images/projects/acs-circuit.jpg" target="_blank"><img src="images/projects/acs-circuit.jpg" alt="Circuit schematic with excitation coil, sample coil, two AD8429 instrumentation amplifiers and a PicoScope" loading="lazy"></a>
+          <figcaption>Measurement circuit: power amplifier and coils, signal read out with AD8429 instrumentation amplifiers and a PicoScope 5443D.</figcaption></figure>
+        <figure><a href="images/projects/acs-pcb.jpg" target="_blank"><img src="images/projects/acs-pcb.jpg" alt="Green printed circuit board for the measurement electronics" loading="lazy"></a>
+          <figcaption>Custom printed circuit board for the detection electronics.</figcaption></figure>
+        <figure><a href="images/projects/acs-electronics-box.jpg" target="_blank"><img src="images/projects/acs-electronics-box.jpg" alt="Open enclosure with copper shielding and the electronics board inside" loading="lazy"></a>
+          <figcaption>Electronics assembled in a copper-shielded enclosure.</figcaption></figure>
+        <figure><a href="images/projects/acs-software.jpg" target="_blank"><img src="images/projects/acs-software.jpg" alt="Screenshot of the measurement control software with settings panels and signal plots" loading="lazy"></a>
+          <figcaption>Control and data acquisition software for the measurement system.</figcaption></figure>
+      </div>
+      <h3>Previous projects and grants</h3>
+      <ul class="grants">
+        <li>Unravelling Magnetization and Easy Axis Effects on Susceptibilities for a Rapid Magnetic Nanoparticles Characterization</li>
+        <li>Investigating the Magnetic Fluid Characteristics in Low Concentration Solutions to Enhance Harmonics Generation</li>
+      </ul>
+      <p>The <a href="#snnls">SNNLS method</a> above grew out of this work on AC susceptibility.</p>
+    </div>
+  </article>
+
+  <!-- ===================== Area: Electromagnetic NDT ===================== -->
+  <article class="project" id="ndt">
+    <div class="project-hero area-hero ndt">
+      <span class="project-tag">Research area</span>
+      <h2>Non-Destructive Testing using Electromagnetic Methods</h2>
+      <p>Detecting corrosion and defects in steel structures with eddy current and magnetic flux leakage techniques.</p>
+    </div>
+    <div class="project-body">
+      <p>
+        Corrosion and hidden defects in steel plates and structures are difficult to detect, especially in thick
+        steel, where the material's magnetic permeability affects the signal. We develop new excitation and probe
+        designs, including hybrid eddy current (EC) and magnetic flux leakage (MFL) probes, and study them with
+        finite-element simulation of the magnetic flux density. The probes are tested on a portable scanning
+        system with a motorized XY stage, measurement electronics, and custom software that maps the signal
+        across the sample.
+      </p>
+      <ul class="themes">
+        <li>Eddy current testing (ECT)</li>
+        <li>Magnetic flux leakage (MFL)</li>
+        <li>Hybrid EC-MFL probes</li>
+        <li>Corrosion detection</li>
+        <li>Finite-element simulation</li>
+      </ul>
+      <div class="gallery">
+        <figure><a href="images/projects/ndt-portable-system.jpg" target="_blank"><img src="images/projects/ndt-portable-system.jpg" alt="Portable NDT system: laptop on an equipment case, connected to a scanning stage holding a probe over a steel sample" loading="lazy"></a>
+          <figcaption>Portable scanning system. From left: measurement equipment in the case, control computer, XY stage, probe, and the steel sample.</figcaption></figure>
+        <figure><a href="images/projects/ndt-fem-simulation.jpg" target="_blank"><img src="images/projects/ndt-fem-simulation.jpg" alt="3D finite-element simulation showing magnetic flux density around two coils above a steel plate with a defect" loading="lazy"></a>
+          <figcaption>Finite-element simulation of the magnetic flux density around the probe coils and a defect in the plate (110 Hz excitation).</figcaption></figure>
+        <figure><a href="images/projects/ndt-software.jpg" target="_blank"><img src="images/projects/ndt-software.jpg" alt="Screenshot of the scanning software with frequency settings, stage controls and 3D signal maps" loading="lazy"></a>
+          <figcaption>Scanning software: excitation settings, stage control, and 3D maps of the real and imaginary signal.</figcaption></figure>
+      </div>
+      <h3>Previous projects and grants</h3>
+      <ul class="grants">
+        <li>Investigation of a New Magnetic Flux Modulation Technique to Mitigate the Magnetic Permeability Effect for Ultra-sensitive Corrosion Detection in Steel Structures</li>
+        <li>Characterizing Defect-induced Eddy Current (EC) and Magnetic Flux Leakage (MFL) Signals in Thick Steels Using a Novel Hybrid EC-MFL Probe</li>
+        <li>Hybrid MFL and ECT Excitation Technique for NDT Detection of Corrosion on Steel Plates</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===================== Area: Magnetic Instrumentations ===================== -->
+  <article class="project" id="instrumentation">
+    <div class="project-hero area-hero inst">
+      <span class="project-tag">Research area · Industry collaboration</span>
+      <h2>Magnetic Instrumentations</h2>
+      <p>Measurement systems and devices developed together with industry partners.</p>
+    </div>
+    <div class="project-body">
+      <p>
+        We apply our measurement and electromagnetic design expertise to practical problems brought by industry:
+        photoreactors with distributed light sources, magnetic repair patches for pipelines, portable sensors for
+        agriculture, and test methods for magnetic materials.
+      </p>
+      <ul class="themes">
+        <li>Industrial measurement systems</li>
+        <li>Capacitive sensing</li>
+        <li>Magnetic materials &amp; ferrite cores</li>
+        <li>Device prototyping</li>
+      </ul>
+      <div class="gallery">
+        <figure><a href="images/projects/inst-photoreactor.jpg" target="_blank"><img src="images/projects/inst-photoreactor.jpg" alt="Tall cylindrical slurry photoreactor with rings of LEDs, a driver board with a transmitter coil, and bench instruments" loading="lazy"></a>
+          <figcaption>Slurry photoreactor with a distributed LED light source (a), driver electronics and transmitter coil (b), and test instruments (c–e).</figcaption></figure>
+        <figure><a href="images/projects/inst-magnetic-patch.jpg" target="_blank"><img src="images/projects/inst-magnetic-patch.jpg" alt="Magnetic repair patch with a perforated strap clamped onto a test pipe section" loading="lazy"></a>
+          <figcaption>Magnetic patch prototype for repairing leaking pipelines.</figcaption></figure>
+        <figure><a href="images/projects/inst-patch-simulation.jpg" target="_blank"><img src="images/projects/inst-patch-simulation.jpg" alt="Simulation of three magnet assemblies on a curved pipe surface" loading="lazy"></a>
+          <figcaption>Simulation of the patch's magnet assemblies on a curved pipe surface.</figcaption></figure>
+        <figure><a href="images/projects/inst-humidity-meter.jpg" target="_blank"><img src="images/projects/inst-humidity-meter.jpg" alt="Handheld device with a blue capacitive sensor board and a colour display showing a gauge" loading="lazy"></a>
+          <figcaption>Handheld capacitance-based humidity meter for paddy seed, with a display and temperature monitoring.</figcaption></figure>
+        <figure><a href="images/projects/inst-sensor-board.jpg" target="_blank"><img src="images/projects/inst-sensor-board.jpg" alt="Microcontroller board connected to a green sensor board with a 3D-printed holder and a strip sample" loading="lazy"></a>
+          <figcaption>Sensor board with a microcontroller and 3D-printed sample holder.</figcaption></figure>
+        <figure><a href="images/projects/inst-lcr-fixture.jpg" target="_blank"><img src="images/projects/inst-lcr-fixture.jpg" alt="LCR meter on a bench with a 3D-printed fixture holding a ring-shaped core" loading="lazy"></a>
+          <figcaption>Measuring a magnetic core with an LCR meter and a custom 3D-printed fixture.</figcaption></figure>
+      </div>
+      <h3>Previous projects and grants</h3>
+      <ul class="grants">
+        <li>Modeling &amp; Fabrication of a Slurry Reactor with Novel Distributed Light Source for Improved Irradiation in Petrochemical Wastewater Photoreforming<br><span class="partner">TRGS</span></li>
+        <li>Research and Development (R&amp;D) of Magnetic Patch for Leaked Pipeline Repair<br><span class="partner">Gapura Solutions</span></li>
+        <li>Development of a Capacitance-based Humidity Evaluation System with Temperature Monitoring for Paddy Seed<br><span class="partner">Mada Corp.</span></li>
+        <li>Materials Formulation and Processing Design for Magnetic Ferrites Cores<br><span class="partner">TT Electronics</span></li>
+        <li>Iron Cross Measurement Technique<br><span class="partner">Vacuumschmelze (M)</span></li>
+      </ul>
     </div>
   </article>
 
