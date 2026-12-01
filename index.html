@@ -3,110 +3,353 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMES – Advanced Metrology and Sensing Group (AMES): Electro-Magnetic Measurement Laboratory</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <title>AMES – Advanced Metrology and Sensing Group, UMPSA</title>
+  <meta name="description" content="Advanced Metrology and Sensing Group (AMES): Electro-Magnetic Measurement Laboratory at FTKEE, Universiti Malaysia Pahang Al-Sultan Abdullah. Magnetic sensing, magnetic nanoparticles, electromagnetic NDT and instrumentation.">
+  <meta property="og:title" content="AMES – Advanced Metrology and Sensing Group">
+  <meta property="og:description" content="Electro-Magnetic Measurement Laboratory, FTKEE, Universiti Malaysia Pahang Al-Sultan Abdullah.">
+  <meta property="og:image" content="https://mmsaari.github.io/ames-website/images/projects/acs-instrument.jpg">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
   <style>
-    body { font-family: 'Poppins', sans-serif; margin: 0; background: #f2f4f7; color: #222; overflow-x: hidden; }
-
-    header {
-      /* To add a photo behind the gradient, put an image in the repo and append: , url('header.jpg') */
-      background: linear-gradient(135deg, rgb(0,51,102), rgb(0,120,200));
-      background-size: cover;
-      background-position: center;
-      padding: 100px 20px;
-      text-align: center;
-      color: #fff;
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: #fff;
+      background: radial-gradient(900px 500px at 80% 10%, rgba(14,138,154,.5), transparent 60%),
+                  linear-gradient(135deg, #081f38 0%, #0b2a4a 45%, #134b7f 100%);
+      padding: 96px 0 88px;
+    }
+    .hero .container { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+    .hero h1 { color: #fff; font-family: var(--serif); font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.12; margin: 0 0 18px; }
+    .hero h1 span { color: #8fd6df; }
+    .hero p.lead { font-size: 1.12rem; color: rgba(255,255,255,.86); max-width: 600px; margin: 0 0 30px; }
+    .hero .eyebrow { color: #8fd6df; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-art { width: 100%; max-width: 440px; justify-self: end; opacity: .95; }
+    @media (max-width: 860px) {
+      .hero { padding: 64px 0 56px; }
+      .hero .container { grid-template-columns: 1fr; }
+      .hero-art { display: none; }
     }
 
-    header h1 { font-size: 3rem; margin-bottom: 10px; }
-    header p { font-size: 1.2rem; opacity: .9; }
-
-    /* Phones: smaller title so the menu and content show on the first screen */
-    @media (max-width: 600px) {
-      header { padding: 40px 16px; }
-      header h1 { font-size: 1.6rem; }
-      header p { font-size: 1rem; }
-      nav { flex-wrap: wrap; gap: 10px 18px; }
+    /* ---------- Stats ---------- */
+    .stats-wrap { margin-top: -40px; position: relative; z-index: 2; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .stat { padding: 24px 20px; text-align: center; }
+    .stat + .stat { border-left: 1px solid var(--line); }
+    .stat-num { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
+    .stat-label { color: var(--muted); font-size: .88rem; margin-top: 4px; }
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: 1fr 1fr; }
+      .stat:nth-child(3) { border-left: none; }
+      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
     }
 
-    nav { position: sticky; top: 0; z-index: 100; background: #fff; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 30px; }
-    nav a { text-decoration: none; color: #003366; font-weight: 600; transition: 0.3s; }
-    nav a:hover { color: #0078c8; }
+    /* ---------- About ---------- */
+    .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+    .about p { font-size: 1.04rem; }
+    .about-figure { margin: 0; }
+    .about-figure img { width: 100%; border-radius: var(--radius); box-shadow: var(--shadow); display: block; }
+    .about-figure figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
+    .check-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+    .check-list li { padding-left: 30px; position: relative; }
+    .check-list li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: 1px; color: var(--accent); }
+    @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 28px; } }
 
-    section { padding: 50px 20px; max-width: 1100px; margin: auto; }
-    h2 { color: #003366; text-align: center; margin-bottom: 30px; font-size: 2rem; }
+    /* ---------- Research areas ---------- */
+    .areas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+    .area { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--text); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; }
+    .area:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); color: var(--text); }
+    .area-img { height: 180px; background: #f1f4f8; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .area-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .area:hover .area-img img { transform: scale(1.04); }
+    .area-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+    .area-body h3 { margin: 0 0 8px; font-size: 1.12rem; }
+    .area-body p { margin: 0 0 14px; color: var(--muted); font-size: .94rem; flex: 1; }
+    .more { font-weight: 600; font-size: .9rem; color: var(--primary); }
+    .more i { transition: transform .2s; }
+    .area:hover .more i, .news-item:hover .more i { transform: translateX(3px); }
 
-    .card {
-      background: #fff;
-      padding: 25px;
-      border-radius: 14px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-      margin-bottom: 25px;
-    }
+    /* ---------- News ---------- */
+    .news-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .news-item { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; text-decoration: none; color: var(--text); box-shadow: var(--shadow); transition: transform .2s, box-shadow .2s; border-top: 4px solid var(--accent); }
+    .news-item:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); color: var(--text); }
+    .news-item time { font-size: .82rem; font-weight: 600; color: var(--accent); }
+    .news-item h3 { font-size: 1.05rem; margin: 8px 0 8px; }
+    .news-item p { margin: 0 0 14px; color: var(--muted); font-size: .92rem; flex: 1; }
+    .section-foot { margin-top: 28px; text-align: center; }
+    @media (max-width: 860px) { .news-list { grid-template-columns: 1fr; } }
 
-    footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
+    /* ---------- Partners ---------- */
+    .partners { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .partner { padding: 12px 20px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-weight: 600; color: var(--navy); font-size: .95rem; }
+    .partner small { color: var(--muted); font-weight: 500; }
+
+    /* ---------- Research introduction ---------- */
+    .intro-pdf { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; }
+    .intro-pdf .icon { width: 64px; height: 64px; border-radius: 16px; background: var(--accent-soft); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; }
+    .intro-pdf h3 { margin: 0 0 4px; }
+    .intro-pdf p { margin: 0; color: var(--muted); }
+    @media (max-width: 700px) { .intro-pdf { grid-template-columns: 1fr; text-align: left; } }
+
+    /* ---------- Join CTA ---------- */
+    .cta { background: linear-gradient(135deg, #0b2a4a, #134b7f); color: #fff; border-radius: 20px; padding: 44px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+    .cta h2 { color: #fff; font-family: var(--serif); margin: 0 0 6px; font-size: 1.7rem; }
+    .cta p { margin: 0; color: rgba(255,255,255,.85); max-width: 620px; }
   </style>
 </head>
 <body>
-
-  <header>
-    <h1>Advanced Metrology and Sensing Group (AMES): Electro-Magnetic Measurement Laboratory</h1>
-    <p>Research Development in Electric and Magnetic Field Sensing and Measurement</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AMES home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg>
+        <span class="brand-text"><strong>AMES</strong><small>Advanced Metrology &amp; Sensing Group · UMPSA</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars"></span>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="researchers.html">Researchers</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
   </header>
+  <main id="main">
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="researchers.html">Researchers</a>
-    <a href="publications.html">Publications</a>
-    <a href="projects.html">Projects</a>
-    <a href="news.html">News</a>
-    <a href="contact.html">Contact</a>
-  </nav>
+    <!-- ===================== Hero ===================== -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <span class="eyebrow">Electro-Magnetic Measurement Laboratory · FTKEE, UMPSA</span>
+          <h1>Advanced Metrology &amp; <span>Sensing</span> Group</h1>
+          <p class="lead">
+            We advance measurement science through high-precision magnetic sensing, magnetic nanoparticle
+            characterization, electromagnetic modelling and next-generation instrumentation, for industry,
+            materials science, medical diagnostics and non-destructive evaluation.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="projects.html">Explore our research <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-ghost" href="publications.html">Publications</a>
+          </div>
+        </div>
+        <!-- decorative: magnetic dipole field lines -->
+        <svg class="hero-art" viewBox="0 0 400 320" aria-hidden="true">
+          <g fill="none" stroke="#8fd6df" stroke-linecap="round">
+            <path d="M200 160C200 110 300 100 315 160S200 210 200 160" stroke-width="2" opacity=".9"/>
+            <path d="M200 160C200 110 100 100 85 160S200 210 200 160" stroke-width="2" opacity=".9"/>
+            <path d="M200 160C200 75 345 60 360 160S200 245 200 160" stroke-width="1.6" opacity=".6"/>
+            <path d="M200 160C200 75 55 60 40 160S200 245 200 160" stroke-width="1.6" opacity=".6"/>
+            <path d="M200 160C200 35 395 20 398 160S200 285 200 160" stroke-width="1.2" opacity=".35"/>
+            <path d="M200 160C200 35 5 20 2 160S200 285 200 160" stroke-width="1.2" opacity=".35"/>
+          </g>
+          <rect x="160" y="146" width="80" height="28" rx="6" fill="#fff"/>
+          <rect x="200" y="146" width="40" height="28" rx="6" fill="#0e8a9a"/>
+          <rect x="196" y="146" width="10" height="28" fill="#0e8a9a"/>
+          <text x="180" y="165" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#0b2a4a" text-anchor="middle">S</text>
+          <text x="221" y="165" font-family="Inter, sans-serif" font-weight="700" font-size="14" fill="#fff" text-anchor="middle">N</text>
+          <g fill="#8fd6df"><circle cx="315" cy="160" r="3"/><circle cx="85" cy="160" r="3"/><circle cx="360" cy="160" r="2.5" opacity=".7"/><circle cx="40" cy="160" r="2.5" opacity=".7"/></g>
+        </svg>
+      </div>
+    </section>
 
-  <section>
-    <h2>Welcome to AMES</h2>
-    <div class="card">
-      <p>
-        The Advanced Metrology and Sensing Group (AMES) FTKEE UMPSA advances the frontier of measurement science through
-        high‑precision sensing, magnetic characterization, electromagnetic modelling, and next‑generation
-        instrumentation. Our research focuses on industrial inspection, materials science, medical diagnostics,
-        non‑destructive evaluation, and intelligent sensing technologies.
-      </p>
+    <!-- ===================== Stats ===================== -->
+    <div class="container stats-wrap">
+      <div class="stats" aria-label="Group at a glance">
+        <div class="stat"><div class="stat-num" id="stat-pubs">237</div><div class="stat-label">Scopus publications</div></div>
+        <div class="stat"><div class="stat-num" id="stat-cites">2,264</div><div class="stat-label">Scopus citations</div></div>
+        <div class="stat"><div class="stat-num">5</div><div class="stat-label">Industry-funded projects</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Recent PhD graduates</div></div>
+      </div>
     </div>
-  </section>
 
-  <section>
-    <h2>Research Introduction</h2>
+    <!-- ===================== About ===================== -->
+    <section class="section">
+      <div class="container about">
+        <div>
+          <span class="eyebrow">About the group</span>
+          <h2 style="font-family: var(--serif); font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 14px;">Measurement science, from nanoparticles to steel structures</h2>
+          <p>
+            The Advanced Metrology and Sensing Group (AMES) at the Faculty of Electrical &amp; Electronics Engineering
+            Technology, UMPSA, develops sensors, instruments and analysis methods for electric and magnetic field
+            measurement. We design our own hardware, electronics and software, and work closely with industry and
+            international partners to take ideas from the lab to the field.
+          </p>
+          <ul class="check-list">
+            <li>Magnetic nanoparticle characterization and AC susceptibility</li>
+            <li>Electromagnetic non-destructive testing of steel</li>
+            <li>Custom measurement instrumentation with industry partners</li>
+            <li>Open-source analysis methods, such as <a href="projects.html#snnls">SNNLS</a></li>
+          </ul>
+        </div>
+        <figure class="about-figure">
+          <img src="images/projects/ndt-portable-system.jpg" alt="Portable electromagnetic NDT scanning system with laptop, equipment case and XY stage" loading="lazy">
+          <figcaption>Our portable electromagnetic NDT scanning system.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-    <div class="card">
-      <p>
-        The Advanced Metrology and Sensing Group (AMES): Electro-Magnetic Measurement Laboratory focuses on electric and magnetic field sensing,
-        electromagnetic modelling, and high‑precision metrology for advanced applications.
-      </p>
+    <!-- ===================== Research areas ===================== -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Research</span>
+          <h2>Research areas</h2>
+          <p>From fundamental magnetic measurements to deployable systems built with industry.</p>
+        </div>
+        <div class="areas">
+          <a class="area" href="projects.html#sensing">
+            <div class="area-img"><img src="images/projects/acs-instrument.jpg" alt="" loading="lazy"></div>
+            <div class="area-body"><h3>Magnetic Sensing &amp; Evaluation Devices</h3><p>AC susceptibility instruments and electronics for characterizing magnetic nanoparticles and magnetic fluids.</p><span class="more">Learn more <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
+          <a class="area" href="projects.html#snnls">
+            <div class="area-img"><img src="images/projects/acs-susceptibility-plot.jpg" alt="" loading="lazy" style="object-fit: contain; background:#fff;"></div>
+            <div class="area-body"><h3>SNNLS: Size Distributions from AC Susceptibility</h3><p>A model-free, open-source method for recovering hydrodynamic size distributions of magnetic nanoparticles.</p><span class="more">Learn more <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
+          <a class="area" href="projects.html#ndt">
+            <div class="area-img"><img src="images/projects/ndt-fem-simulation.jpg" alt="" loading="lazy" style="object-fit: contain; background:#fff;"></div>
+            <div class="area-body"><h3>Electromagnetic Non-Destructive Testing</h3><p>Eddy current and magnetic flux leakage techniques for detecting corrosion and defects in steel.</p><span class="more">Learn more <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
+          <a class="area" href="projects.html#instrumentation">
+            <div class="area-img"><img src="images/projects/inst-photoreactor.jpg" alt="" loading="lazy"></div>
+            <div class="area-body"><h3>Magnetic Instrumentations</h3><p>Industry-driven measurement systems: photoreactors, pipeline repair patches, agricultural sensors and magnetic materials.</p><span class="more">Learn more <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
+          <a class="area" href="projects.html#evse">
+            <div class="area-img"><img src="images/projects/evse-v4-wallbox.jpg" alt="" loading="lazy"></div>
+            <div class="area-body"><h3>Homegrown EV Charger (EVSE)</h3><p>A standard-compliant electric vehicle charger, from a 5 kW prototype to a modular 22 kW design.</p><span class="more">Learn more <i class="fa-solid fa-arrow-right"></i></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Latest news ===================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">News</span>
+          <h2>Latest news</h2>
+        </div>
+        <div class="news-list">
+          <a class="news-item" href="news.html#evse-tops-2026">
+            <time datetime="2026-09-27">27 September 2026</time>
+            <h3>Homegrown EVSE team wins 2nd Place for Best Project</h3>
+            <p>Our Dual Degree Programme capstone team built a standard-compliant EV charger, from PCB to firmware and fault testing.</p>
+            <span class="more">Read more <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="news-item" href="news.html#illuminating-stem-2026">
+            <time datetime="2026-09-23">23 September 2026</time>
+            <h3>ILLUMINATING STEM at FELDA Selancar</h3>
+            <p>Bringing wireless power transfer, robotics and hands-on STEM activities to schools in Selancar, Rompin.</p>
+            <span class="more">Read more <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+          <a class="news-item" href="news.html#okayama-visit-2026">
+            <time datetime="2026-04-02">2 April 2026</time>
+            <h3>Okayama University visits UMPSA</h3>
+            <p>Prof. Toshihiko Kiwa visited to discuss joint research and deliver a seminar, continuing our close collaboration.</p>
+            <span class="more">Read more <i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+        <div class="section-foot"><a class="btn btn-outline" href="news.html">All news</a></div>
+      </div>
+    </section>
+
+    <!-- ===================== Partners ===================== -->
+    <section class="section alt">
+      <div class="container">
+        <div class="section-head center">
+          <span class="eyebrow">Collaboration</span>
+          <h2>Partners &amp; collaborators</h2>
+          <p>We work with universities and companies in Malaysia and abroad.</p>
+        </div>
+        <div class="partners">
+          <span class="partner">Okayama University <small>· Japan</small></span>
+          <span class="partner">Vacuumschmelze <small>· Malaysia</small></span>
+          <span class="partner">TT Electronics</span>
+          <span class="partner">Gapura Solutions</span>
+          <span class="partner">Mada Corp.</span>
+          <span class="partner">TRGS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Research introduction + join ===================== -->
+    <section class="section">
+      <div class="container" style="display:grid; gap:28px;">
+        <div class="card intro-pdf">
+          <div class="icon"><i class="fa-solid fa-file-pdf"></i></div>
+          <div>
+            <h3>Research introduction</h3>
+            <p>An overview of the group's research directions, facilities and recent results (PDF, 1.5 MB).</p>
+          </div>
+          <a class="btn btn-outline" href="researchintroduction.pdf" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open PDF</a>
+        </div>
+
+        <div class="cta">
+          <div>
+            <h2>Interested in joining us?</h2>
+            <p>We welcome enquiries from prospective postgraduate students, research collaborators and industry partners.</p>
+          </div>
+          <a class="btn btn-light" href="contact.html">Get in touch <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg><strong>AMES</strong></div>
+        <p>Advanced Metrology and Sensing Group: Electro-Magnetic Measurement Laboratory.<br>
+        Faculty of Electrical &amp; Electronics Engineering Technology (FTKEE),<br>
+        Universiti Malaysia Pahang Al-Sultan Abdullah, 26600 Pekan, Pahang, Malaysia.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="researchers.html">Researchers</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact &amp; joining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Assoc. Prof. Ts. Dr. Mohd Mawardi Saari<br>mmawardi[at]umpsa.edu.my</p>
+        <div class="footer-social">
+          <a href="https://scholar.google.com/citations?user=1C5nBuAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+          <a href="https://orcid.org/0000-0002-3049-5548" target="_blank" rel="noopener" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+          <a href="https://www.linkedin.com/in/m-mawardi-saari-319bbb84/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/MMSaari" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
     </div>
-
-    <div class="card">
-      <h3>Research Introduction</h3>
-
-      <!-- Primary PDF embed with fallback -->
-      <object
-        data="researchintroduction.pdf"
-        type="application/pdf"
-        width="100%"
-        height="600">
-        <!-- Fallback content if PDF cannot be embedded -->
-        <p>
-          Your browser cannot display embedded PDFs.
-          You can <a href="researchintroduction.pdf">download the research introduction PDF here</a>.
-        </p>
-      </object>
-
+    <div class="container footer-bottom">
+      <span>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</span>
+      <span>Universiti Malaysia Pahang Al-Sultan Abdullah</span>
     </div>
-  </section>
-
-  <footer>
-    © <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA
   </footer>
-<script>document.querySelectorAll(".footer-year").forEach(e => e.textContent = new Date().getFullYear());</script>
+  <script src="site.js"></script>
+  <script src="scopus.js"></script>
+  <script>
+    // Group totals from the Scopus exports, counting papers shared by several members once.
+    Promise.all(['mawardi', 'nurulain', 'yasmin'].map(k => loadScopus(k).catch(() => [])))
+      .then(lists => {
+        const seen = new Map();
+        lists.flat().forEach(p => {
+          const key = (p.doi || p.title).toLowerCase().replace(/[^a-z0-9]/g, '');
+          if (!seen.has(key)) seen.set(key, p);
+        });
+        const pubs = [...seen.values()];
+        if (!pubs.length) return;
+        document.getElementById('stat-pubs').textContent = pubs.length.toLocaleString();
+        document.getElementById('stat-cites').textContent = pubs.reduce((s, p) => s + p.citedBy, 0).toLocaleString();
+      });
+  </script>
 </body>
 </html>

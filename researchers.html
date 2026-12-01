@@ -4,52 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Researchers – AMES</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
   <style>
-    body { font-family: 'Poppins', sans-serif; margin: 0; background: #f2f4f7; color: #222; }
-    nav { position: sticky; top: 0; z-index: 100; background: #fff; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 30px; }
-    nav a { text-decoration: none; color: #003366; font-weight: 600; transition: 0.3s; }
-    nav a:hover { color: #0078c8; }
-    h1 { text-align: center; color: #003366; margin: 40px 0 30px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px,1fr)); gap: 30px; max-width: 1200px; margin: auto; padding: 0 20px 40px; }
-    .researcher-card { background: #fff; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); transition: all 0.4s ease; overflow: hidden; }
-    .researcher-card:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 20px 40px rgba(0,51,102,0.15); }
-    
-    /* 🔥 FACE-CENTERED PHOTO FIX */
-    .photo-container { 
-      position: relative; 
-      height: 220px; 
-      overflow: hidden; 
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px,1fr)); gap: 26px; max-width: 1120px; margin: 0 auto; padding: 44px 20px 64px; }
+    .researcher-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s, box-shadow .25s; overflow: hidden; display: flex; flex-direction: column; }
+    .researcher-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+
+    /* Round portrait over a soft banner (works well with small source photos) */
+    .photo-container { position: relative; height: 150px; background: linear-gradient(135deg, var(--navy), var(--primary)); display: flex; justify-content: center; }
+    .researcher-card img {
+      width: 136px; height: 136px; border-radius: 50%; object-fit: cover; object-position: center 25%;
+      border: 5px solid #fff; box-shadow: 0 6px 18px rgba(11,42,74,.2); background: #fff;
+      position: absolute; bottom: -68px;
     }
-    .researcher-card img { 
-      width: 100%; 
-      height: 100%; 
-      /* ✅ FACE CENTERING - PERFECT! */
-      object-fit: cover; 
-      object-position: center top 20%;  /* 👆 FACE AT TOP 20% */
-      transition: transform 0.4s ease; 
-    }
-    .researcher-card:hover img { transform: scale(1.1); }
-    
-    /* ✅ PORTRAIT MODE - FACES PERFECTLY CENTERED */
-    .researcher-card.portrait img {
-      object-position: center 25%;  /* 👤 Perfect face centering */
-    }
-    
-    .card-content { padding: 25px; }
-    .card-title { color: #003366; margin: 0 0 12px; font-size: 1.4em; font-weight: 700; }
-    .expertise { color: #666; font-size: 0.9em; line-height: 1.5; margin-bottom: 20px; }
+
+    .card-content { padding: 84px 24px 24px; text-align: center; display: flex; flex-direction: column; flex: 1; }
+    .card-title { color: var(--navy); margin: 0 0 10px; font-family: var(--serif); font-size: 1.35rem; font-weight: 700; }
+    .expertise { color: var(--muted); font-size: 0.92em; line-height: 1.6; margin-bottom: 20px; flex: 1; }
     .links-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 15px; }
     .link-btn { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: linear-gradient(135deg, #f8f9fa, #e9ecef); border: 1px solid #dee2e6; border-radius: 10px; text-decoration: none; color: #495057; font-size: 0.85em; font-weight: 500; transition: all 0.3s ease; }
-    .link-btn:hover { background: linear-gradient(135deg, #0078c8, #005fa3); color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,120,200,0.3); }
+    .link-btn:hover { background: linear-gradient(135deg, var(--accent), var(--primary)); color: white; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,120,200,0.3); }
     .link-btn i { font-size: 1.1em; }
     .stats { display: flex; justify-content: space-around; gap: 15px; margin-top: 15px; padding-top: 15px; border-top: 1px solid #e9ecef; }
     .stat-item { text-align: center; }
-    .stat-number { font-size: 1.3em; font-weight: 700; color: #0078c8; }
+    .stat-number { font-size: 1.3em; font-weight: 700; color: var(--accent); }
     .stat-label { font-size: 0.75em; color: #666; margin-top: 2px; }
     .stat-source { text-align: center; font-size: 0.7em; color: #999; margin-top: 8px; }
-    footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
   </style>
 </head>
 <body>
@@ -78,7 +62,7 @@ const RESEARCHERS = [
   // 2️⃣ DR. NURUL A'IN NADZRI ✅
   {
     name: "Dr. Nurul A'in Nadzri",
-    photo: "https://ftkee.umpsa.edu.my/images/2025/05/20/2727.jpg",
+    photo: "images/people/nurulain.jpg",
     portraitMode: true,  // ✅ FACE CENTERING ON
     expertise: "Expert in measurement systems, eddy current testing, and sensor analytics. Focuses on defect detection, signal processing, and non-destructive evaluation techniques.",
     links: {
@@ -93,7 +77,7 @@ const RESEARCHERS = [
   // 3️⃣ DR. YASMIN ABDUL WAHAB ✅
   {
     name: "Dr. Yasmin Abdul Wahab",
-    photo: "https://ftkee.umpsa.edu.my/images/2020/09/04/01315.jpg",
+    photo: "images/people/yasmin.jpg",
     portraitMode: true,  // ✅ FACE CENTERING ON
     expertise: "Specialist in instrumentation, electromagnetic evaluation, and sensing innovation. Research in tomography systems, semiconductor devices, and bio-sensing applications.",
     links: {
@@ -107,19 +91,70 @@ const RESEARCHERS = [
 ];
 </script>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="researchers.html">Researchers</a>
-    <a href="publications.html">Publications</a>
-    <a href="projects.html">Projects</a>
-    <a href="news.html">News</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
-  <h1>Our Researchers</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AMES home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg>
+        <span class="brand-text"><strong>AMES</strong><small>Advanced Metrology &amp; Sensing Group · UMPSA</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars"></span>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="researchers.html" aria-current="page">Researchers</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">People</span>
+      <h1>Our researchers</h1>
+      <p>Meet the academic staff of the Advanced Metrology and Sensing Group. Publication counts, citations and h-index are taken from Scopus.</p>
+    </div>
+  </section>
   <div class="grid" id="researchers-grid"></div>
 
-  <footer>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</footer>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg><strong>AMES</strong></div>
+        <p>Advanced Metrology and Sensing Group: Electro-Magnetic Measurement Laboratory.<br>
+        Faculty of Electrical &amp; Electronics Engineering Technology (FTKEE),<br>
+        Universiti Malaysia Pahang Al-Sultan Abdullah, 26600 Pekan, Pahang, Malaysia.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="researchers.html">Researchers</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact &amp; joining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Assoc. Prof. Ts. Dr. Mohd Mawardi Saari<br>mmawardi[at]umpsa.edu.my</p>
+        <div class="footer-social">
+          <a href="https://scholar.google.com/citations?user=1C5nBuAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+          <a href="https://orcid.org/0000-0002-3049-5548" target="_blank" rel="noopener" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+          <a href="https://www.linkedin.com/in/m-mawardi-saari-319bbb84/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/MMSaari" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</span>
+      <span>Universiti Malaysia Pahang Al-Sultan Abdullah</span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 
 <script>
   // 🔥 FACE-CENTERED PHOTO GENERATOR
@@ -138,7 +173,7 @@ const RESEARCHERS = [
           <p class="expertise">${researcher.expertise}</p>
           <div class="links-grid">
             <a href="${researcher.links.googleScholar}" class="link-btn" target="_blank" rel="noopener">
-              <i class="fa-brands fa-google-scholar"></i> Google Scholar
+              <i class="fa-solid fa-graduation-cap"></i> Google Scholar
             </a>
             <a href="${researcher.links.scopus}" class="link-btn" target="_blank" rel="noopener">
               <i class="fa-solid fa-magnet"></i> Scopus
@@ -183,6 +218,5 @@ const RESEARCHERS = [
   });
 </script>
 
-<script>document.querySelectorAll(".footer-year").forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>

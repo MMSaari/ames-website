@@ -4,18 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Publications – AMES</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
   <style>
-    body { font-family: 'Poppins', sans-serif; background:#f2f4f7; margin:0; color:#222; }
-    nav { position: sticky; top: 0; z-index: 100; background: #fff; padding: 15px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); display: flex; justify-content: center; gap: 30px; }
-    nav a { text-decoration: none; color: #003366; font-weight: 600; transition: 0.3s; }
-    nav a:hover { color: #0078c8; }
-    h1 { text-align:center; color:#003366; margin:40px 20px 20px; }
-    .card { background:#fff; padding:20px 25px; border-radius:14px; box-shadow:0 4px 20px rgba(0,0,0,0.08); max-width:1200px; margin:20px auto 40px; }
+    .card { background:#fff; padding:20px 25px; border-radius:14px; box-shadow:0 4px 20px rgba(0,0,0,0.08); max-width:1080px; width: calc(100% - 40px); margin:44px auto 64px; border: 1px solid var(--line); }
     
     .researcher-section { margin-bottom: 25px; border: 1px solid #e1e8ed; border-radius: 10px; overflow: hidden; }
     .researcher-header { 
-      background: linear-gradient(135deg, #003366 0%, #0078c8 100%); 
+      background: linear-gradient(135deg, var(--navy) 0%, var(--accent) 100%); 
       color: white; padding: 18px 25px; cursor: pointer; 
       font-weight: 600; font-size: 16px; transition: 0.3s;
       display: flex; justify-content: space-between; align-items: center;
@@ -37,41 +36,91 @@
     }
     
     .year-block { margin-bottom: 20px; }
-    .year-title { font-weight:700; font-size:16px; color:#003366; border-bottom:2px solid #0078c8; padding-bottom:4px; margin-bottom:10px; }
+    .year-title { font-weight:700; font-size:16px; color:var(--navy); border-bottom:2px solid var(--accent); padding-bottom:4px; margin-bottom:10px; }
     .pub-item { margin:8px 0; line-height:1.6; padding: 8px 0; border-bottom: 1px solid #eee; }
     .pub-item:last-child { border-bottom: none; }
-    .pub-index { font-weight:600; margin-right:8px; color:#0078c8; min-width: 30px; display: inline-block; }
+    .pub-index { font-weight:600; margin-right:8px; color:var(--accent); min-width: 30px; display: inline-block; }
     .doi-link { color:#c0392b; text-decoration:none; font-weight:600; }
     .doi-link:hover { text-decoration:underline; }
     
     /* ✅ SIMPLIFIED & PERFECT BOLDING */
     .bold-name { 
       font-weight: 900 !important; 
-      color: #003366 !important; 
+      color: var(--navy) !important; 
       font-size: 1.05em !important;
       text-shadow: 0 1px 2px rgba(0,51,102,0.3);
     }
     
-    footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="researchers.html">Researchers</a>
-    <a href="publications.html">Publications</a>
-    <a href="projects.html">Projects</a>
-    <a href="news.html">News</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-
-  <h1>Publications</h1>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AMES home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg>
+        <span class="brand-text"><strong>AMES</strong><small>Advanced Metrology &amp; Sensing Group · UMPSA</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars"></span>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="researchers.html">Researchers</a>
+      <a href="publications.html" aria-current="page">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Research output</span>
+      <h1>Publications</h1>
+      <p>Peer-reviewed journal articles and conference papers indexed in Scopus, grouped by researcher and year. Names of group members are shown in bold.</p>
+    </div>
+  </section>
   <div class="card">
     <p id="loading">Loading publications…</p>
     <div id="researchers-container"></div>
   </div>
 
-  <footer>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</footer>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg><strong>AMES</strong></div>
+        <p>Advanced Metrology and Sensing Group: Electro-Magnetic Measurement Laboratory.<br>
+        Faculty of Electrical &amp; Electronics Engineering Technology (FTKEE),<br>
+        Universiti Malaysia Pahang Al-Sultan Abdullah, 26600 Pekan, Pahang, Malaysia.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="researchers.html">Researchers</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact &amp; joining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Assoc. Prof. Ts. Dr. Mohd Mawardi Saari<br>mmawardi[at]umpsa.edu.my</p>
+        <div class="footer-social">
+          <a href="https://scholar.google.com/citations?user=1C5nBuAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+          <a href="https://orcid.org/0000-0002-3049-5548" target="_blank" rel="noopener" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+          <a href="https://www.linkedin.com/in/m-mawardi-saari-319bbb84/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/MMSaari" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</span>
+      <span>Universiti Malaysia Pahang Al-Sultan Abdullah</span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
 
   <script src="scopus.js"></script>
   <script>
@@ -158,6 +207,5 @@
 
     window.onload = loadAllPublications;
   </script>
-<script>document.querySelectorAll(".footer-year").forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>
