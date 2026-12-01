@@ -80,6 +80,25 @@
     .gallery a:hover img { transform: scale(1.03); }
     .gallery figcaption { padding: 10px 12px; font-size: .84rem; color: #444; line-height: 1.5; border-top: 1px solid #e6eaf0; }
 
+    .area-hero.evse { background: linear-gradient(135deg, #0b3d2e, #1b8a5a); }
+    .versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin: 14px 0; }
+    .version { background: #f8f9fb; border: 1px solid #e6eaf0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; }
+    .version a { display: block; background: #fff; }
+    .version img { width: 100%; height: 200px; object-fit: contain; display: block; }
+    .version .v-body { padding: 12px 14px; font-size: .88rem; line-height: 1.5; color: #444; }
+    .version .v-badge { display: inline-block; background: #1b8a5a; color: #fff; font-weight: 700; font-size: .78rem; border-radius: 6px; padding: 2px 8px; margin-bottom: 6px; }
+    .version strong { display: block; color: #003366; font-size: 1rem; margin-bottom: 4px; }
+    .features { columns: 2 220px; padding: 0; list-style: none; margin: 10px 0; }
+    .features li { padding: 5px 0 5px 26px; position: relative; break-inside: avoid; line-height: 1.5; }
+    .features li::before { content: "\f00c"; font-family: "Font Awesome 6 Free"; font-weight: 900; position: absolute; left: 0; top: 6px; color: #1b8a5a; }
+    .models { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 10px 0; }
+    .model { border: 1px solid #e6eaf0; border-radius: 12px; padding: 14px; background: #fff; }
+    .model h4 { margin: 0 0 10px; color: #003366; }
+    .model .blocks { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .85rem; font-weight: 600; }
+    .model .blk { padding: 8px 10px; border-radius: 8px; color: #fff; }
+    .model .blk.ctrl { background: #3a7dc9; }
+    .model .blk.hw { background: #e0a100; }
+
     footer { text-align: center; padding: 25px; background: #003366; color: #fff; margin-top: 40px; }
 
     @media (max-width: 600px) {
@@ -102,8 +121,8 @@
 
   <h1>Projects</h1>
   <p class="intro">
-    Our work spans magnetic nanoparticle characterization, electromagnetic non-destructive testing, and
-    measurement instrumentation developed with industry partners.
+    Our work spans magnetic nanoparticle characterization, electromagnetic non-destructive testing,
+    measurement instrumentation developed with industry partners, and electric vehicle charging.
   </p>
 
   <div class="overview">
@@ -111,6 +130,7 @@
     <a href="#sensing"><i class="fa-solid fa-magnet"></i><strong>Magnetic Sensing &amp; Evaluation Devices</strong><span>Instruments for characterizing magnetic nanoparticles and fluids</span></a>
     <a href="#ndt"><i class="fa-solid fa-magnifying-glass"></i><strong>Electromagnetic NDT</strong><span>Eddy current and magnetic flux leakage testing of steel</span></a>
     <a href="#instrumentation"><i class="fa-solid fa-microchip"></i><strong>Magnetic Instrumentations</strong><span>Industry-driven measurement systems and devices</span></a>
+    <a href="#evse"><i class="fa-solid fa-charging-station"></i><strong>EV Charger (EVSE)</strong><span>A standard-compliant, homegrown electric vehicle charger</span></a>
   </div>
 
   <!-- ===================== Project: SNNLS ===================== -->
@@ -439,6 +459,75 @@
         <li>Development of a Capacitance-based Humidity Evaluation System with Temperature Monitoring for Paddy Seed<br><span class="partner">Mada Corp.</span></li>
         <li>Materials Formulation and Processing Design for Magnetic Ferrites Cores<br><span class="partner">TT Electronics</span></li>
         <li>Iron Cross Measurement Technique<br><span class="partner">Vacuumschmelze (M)</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- ===================== Project: EVSE ===================== -->
+  <article class="project" id="evse">
+    <div class="project-hero area-hero evse">
+      <span class="project-tag">Capstone project · Dual Degree Programme (BHE)</span>
+      <h2>Standard-Compliant Homegrown EVSE</h2>
+      <p>Electric vehicle supply equipment (EV charger) developed with home-grown expertise.</p>
+    </div>
+    <div class="project-body">
+      <p>
+        This Year 3 capstone project in the Dual Degree Programme (BHE) aims to develop an EVSE made by
+        home-grown expertise. Across four versions, the charger has grown from a 5 kW prototype to a modular
+        22 kW design, with each version built and tested in the lab.
+      </p>
+
+      <h3>Development</h3>
+      <div class="versions">
+        <div class="version">
+          <a href="images/projects/evse-v1.jpg" target="_blank"><img src="images/projects/evse-v1.jpg" alt="Version 1 EVSE: green controller board inside a black enclosure with an antenna and emergency stop button" loading="lazy"></a>
+          <div class="v-body"><span class="v-badge">Version 1</span><strong>5 kW</strong>First prototype: controller board in a wall-mounted enclosure, with an emergency stop.</div>
+        </div>
+        <div class="version">
+          <a href="images/projects/evse-v2.jpg" target="_blank"><img src="images/projects/evse-v2.jpg" alt="Version 2 EVSE in a transparent blue enclosure with an LCD display, relays and wiring" loading="lazy"></a>
+          <div class="v-body"><span class="v-badge">Version 2</span><strong>7 kW · Student project</strong>Built by students in a transparent enclosure with a status display.</div>
+        </div>
+        <div class="version">
+          <a href="images/projects/evse-v3-boards.jpg" target="_blank"><img src="images/projects/evse-v3-boards.jpg" alt="A box of several assembled Version 3 EVSE controller boards" loading="lazy"></a>
+          <div class="v-body"><span class="v-badge">Version 3</span><strong>7 kW · SIRIM testing</strong>A batch of controller boards produced for testing at SIRIM.</div>
+        </div>
+        <div class="version">
+          <a href="images/projects/evse-v3-unit.jpg" target="_blank"><img src="images/projects/evse-v3-unit.jpg" alt="Version 3 EVSE unit in a grey enclosure with charging cables and a Type 2 connector" loading="lazy"></a>
+          <div class="v-body"><span class="v-badge">Version 3</span><strong>Complete unit</strong>The enclosed charger with its board, charging cables and connector.</div>
+        </div>
+      </div>
+
+      <h3>Version 4 (22 kW): modular design</h3>
+      <p>
+        Version 4 raises the rating to 22 kW and splits the charger into modules, so the same EVSE controller
+        can be used in two configurations:
+      </p>
+      <div class="models">
+        <div class="model">
+          <h4>Controller model</h4>
+          <div class="blocks"><span class="blk ctrl">EVSE Controller</span>+<span class="blk hw">External Contactor</span></div>
+        </div>
+        <div class="model">
+          <h4>Wallbox model</h4>
+          <div class="blocks"><span class="blk ctrl">EVSE Controller</span>+<span class="blk hw">Main Relay Board</span></div>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure><a href="images/projects/evse-v4-controller.jpg" target="_blank"><img src="images/projects/evse-v4-controller.jpg" alt="Version 4 controller model: EVSE controller board wired to an external contactor inside an enclosure" loading="lazy"></a>
+          <figcaption>Controller model: the EVSE controller wired to an external contactor.</figcaption></figure>
+        <figure><a href="images/projects/evse-v4-wallbox.jpg" target="_blank"><img src="images/projects/evse-v4-wallbox.jpg" alt="Version 4 wallbox model mounted on a wall next to an industrial socket" loading="lazy"></a>
+          <figcaption>Wallbox model, installed on a wall.</figcaption></figure>
+      </div>
+
+      <h3>Standards and protection</h3>
+      <ul class="features">
+        <li>IEC 61851-1 Mode 3 AC charging</li>
+        <li>Overvoltage protection</li>
+        <li>Undervoltage protection</li>
+        <li>Overcurrent protection</li>
+        <li>Leakage protection</li>
+        <li>Temperature protection</li>
+        <li>Lightning protection (Version 4)</li>
       </ul>
     </div>
   </article>
