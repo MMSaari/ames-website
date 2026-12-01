@@ -119,7 +119,7 @@ const RESEARCHERS = [
   <h1>Our Researchers</h1>
   <div class="grid" id="researchers-grid"></div>
 
-  <footer>© 2025 Advanced Metrology and Sensing Group (AMES)</footer>
+  <footer>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</footer>
 
 <script>
   // 🔥 FACE-CENTERED PHOTO GENERATOR
@@ -183,5 +183,6 @@ const RESEARCHERS = [
   });
 </script>
 
+<script>document.querySelectorAll(".footer-year").forEach(e => e.textContent = new Date().getFullYear());</script>
 </body>
 </html>
