@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Members &ndash; AMES</title>
+  <meta name="description" content="Current students and alumni of the Advanced Metrology and Sensing Group (AMES), FTKEE, UMPSA, with their research projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <style>
+    .m-stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); margin-bottom: 28px; }
+    .m-stats div { padding: 20px; text-align: center; }
+    .m-stats div + div { border-left: 1px solid var(--line); }
+    .m-stats b { display: block; font-family: var(--serif); font-size: 2rem; color: var(--navy); line-height: 1.1; }
+    .m-stats span { color: var(--muted); font-size: .88rem; }
+    @media (max-width: 700px) { .m-stats { grid-template-columns: 1fr 1fr; } .m-stats div:nth-child(3) { border-left: none; } .m-stats div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 -20px 8px; padding: 10px 20px; position: sticky; top: var(--header-h); z-index: 5; background: rgba(245,247,250,.95); backdrop-filter: blur(6px); }
+    .chip { border: 1px solid var(--line); background: #fff; color: var(--navy); border-radius: 999px; padding: 8px 16px; font: 600 .88rem var(--sans); cursor: pointer; box-shadow: var(--shadow); }
+    .chip:hover { border-color: var(--primary); }
+    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    .m-section { padding: 36px 0 8px; }
+    .m-section .section-head { margin-bottom: 20px; }
+
+    .member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px; }
+    .member-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; display: flex; flex-direction: column; border-top: 4px solid var(--accent); }
+    .mc-top { display: flex; gap: 14px; align-items: center; margin-bottom: 12px; }
+    .avatar { width: 52px; height: 52px; flex: none; border-radius: 50%; background: linear-gradient(135deg, var(--navy), var(--primary)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; letter-spacing: .03em; }
+    .member-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+    .mc-title { margin: 0 0 14px; color: var(--text); font-size: .95rem; flex: 1; }
+    .mc-meta { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: var(--muted); }
+    .status.on { background: #e6f6ee; color: #1b7a4a; font-weight: 600; padding: 2px 10px; border-radius: 999px; }
+
+    .lvl { display: inline-block; font-size: .74rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: #eaf1f8; color: var(--primary); white-space: nowrap; }
+    .lvl-phd { background: #fdf1dc; color: #8a5a00; }
+    .lvl-masters { background: var(--accent-soft); color: #0b6f7c; }
+    .lvl-diploma { background: #f1eef9; color: #5a3d99; }
+    .sid { font-size: .78rem; color: var(--muted); margin-left: 6px; }
+
+    .year-group { margin-bottom: 22px; }
+    .yg-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 10px; font-family: var(--serif); font-size: 1.4rem; }
+    .yg-head small { font-family: var(--sans); font-size: .82rem; font-weight: 500; color: var(--muted); }
+    .yg-head::after { content: ""; flex: 1; height: 1px; background: var(--line); align-self: center; }
+    .alumni-list { list-style: none; margin: 0; padding: 0; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .alumni-list li { display: grid; grid-template-columns: minmax(220px, 34%) 1fr; gap: 6px 20px; padding: 14px 20px; }
+    .alumni-list li + li { border-top: 1px solid var(--line); }
+    .al-name strong { display: block; color: var(--navy); font-weight: 600; margin-bottom: 4px; }
+    .al-title { color: var(--text); font-size: .95rem; }
+    @media (max-width: 700px) { .alumni-list li { grid-template-columns: 1fr; } }
+
+    .journeys { display: grid; gap: 12px; }
+    .journey { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 20px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+    .journey strong { color: var(--navy); min-width: 240px; }
+    .j-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .j-steps i { color: var(--accent); font-size: .8rem; }
+    .j-step { background: #f3f6fa; border-radius: 8px; padding: 4px 10px; font-size: .85rem; }
+
+    .cta-small { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .cta-small h3 { margin: 0 0 4px; }
+    .cta-small p { margin: 0; color: var(--muted); }
+    [hidden] { display: none !important; }
+  </style></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="AMES home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg>
+        <span class="brand-text"><strong>AMES</strong><small>Advanced Metrology &amp; Sensing Group · UMPSA</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="bars"></span>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="researchers.html">Researchers</a>
+      <a href="members.html" aria-current="page">Members</a>
+      <a href="publications.html">Publications</a>
+      <a href="projects.html">Projects</a>
+      <a href="news.html">News</a>
+      <a href="contact.html">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">People</span>
+      <h1>Lab members</h1>
+      <p>Postgraduate and undergraduate students supervised in the AMES group, with their research projects. Current members are listed first, followed by our alumni by graduation year.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="m-stats">
+      <div><b>6</b><span>Current members</span></div>
+      <div><b>3</b><span>PhD graduates</span></div>
+      <div><b>4</b><span>Master's graduates</span></div>
+      <div><b>39</b><span>Final year projects completed</span></div>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter by level">
+      <button type="button" class="chip active" data-filter="all">All</button>
+      <button type="button" class="chip" data-filter="phd">PhD</button>
+      <button type="button" class="chip" data-filter="masters">Master's</button>
+      <button type="button" class="chip" data-filter="ug">Degree FYP</button>
+      <button type="button" class="chip" data-filter="diploma">Diploma FYP</button>
+    </div>
+
+    <section class="m-section" id="current">
+      <div class="section-head"><span class="eyebrow">Ongoing</span><h2>Current members</h2></div>
+      <div class="member-grid">
+        <article class="member-card" data-group="masters">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">MH</span>
+            <div><h3>Muhamad Hasif Azman</h3><span class="lvl lvl-masters">MSc (Research)</span></div></div>
+          <p class="mc-title">DC Modulation NDT Probe</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+        <article class="member-card" data-group="masters">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">NM</span>
+            <div><h3>Nabilah Mohammad Faisal</h3><span class="lvl lvl-masters">MSc (Research)</span></div></div>
+          <p class="mc-title">DC Modulation NDT Probe</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+        <article class="member-card" data-group="ug">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">CK</span>
+            <div><h3>Chun Keat a/l Elek</h3><span class="lvl lvl-ug">Dual Degree (BHE) FYP</span></div></div>
+          <p class="mc-title">Simulation and Experimental Feasibility Study of a Vibrating Permanent Magnet Excitation for Eddy Current Non-Destructive Testing</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+        <article class="member-card" data-group="ug">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">HA</span>
+            <div><h3>Hanum Anisah binti Ahmad Jani</h3><span class="lvl lvl-ug">Dual Degree (BHE) FYP</span></div></div>
+          <p class="mc-title">Finite Element Investigation and Shape Optimization of Magnetic Dummy Cores for Uniform Axial Field Distribution in Core Annealing Rack</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+        <article class="member-card" data-group="ug">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">HA</span>
+            <div><h3>Harris Asyraf bin Kha’ruddin</h3><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div></div>
+          <p class="mc-title">Development of a Multi-Node Wireless Mesh Sensor Network for Paddy Moisture Monitoring with Multi-Hop Cloud Communication</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+        <article class="member-card" data-group="ug">
+          <div class="mc-top"><span class="avatar" aria-hidden="true">MA</span>
+            <div><h3>Muhammad Amany Hakiem bin Mohd Jailani</h3><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div></div>
+          <p class="mc-title">Development of Multi-Channel Paddy Moisture Content Monitoring System</p>
+          <div class="mc-meta"><span><i class="fa-regular fa-calendar"></i> 2026</span><span class="status on">Ongoing</span></div>
+        </article>
+      </div>
+      <p class="empty-note" hidden>No current members at this level.</p>
+    </section>
+
+    <section class="m-section" id="alumni">
+      <div class="section-head"><span class="eyebrow">Graduated</span><h2>Alumni</h2><p>Supervised theses and final year projects since 2016, newest first.</p></div>
+        <section class="year-group" data-year="2026">
+          <h3 class="yg-head"><span>2026</span><small>1 graduate</small></h3>
+          <ul class="alumni-list">
+            <li data-group="masters"><div class="al-name"><strong>Ahmed Elhadi A Elhawej</strong><span class="lvl lvl-masters">MSc (Coursework)</span></div><div class="al-title">Distribution of Relaxation Times (DRT) Analysis for Battery Diagnostics using Non-Negative Least Squares and L-Curve Regularization</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2025">
+          <h3 class="yg-head"><span>2025</span><small>4 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="phd"><div class="al-name"><strong>Mohd Aufa Hadi Putera bin Zaini</strong><span class="lvl lvl-phd">PhD</span></div><div class="al-title">A DC Field-Enhanced Magnetic Probe for Improved Corrosion Detection and Characterization in Steel Structures</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Kavinthiran a/l Puspanathan</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Multi-Frequency Capacitance Sensor System for Monitoring Paddy Seed Drying Process</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Muhammad Ajwad bin Tajulashikin</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Multi-Channel Paddy Moisture Content Monitoring System</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Chin Yan Ru</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Development of ESP32-Based Temperature Monitoring and Control System for a Small Calibration Chamber</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2024">
+          <h3 class="yg-head"><span>2024</span><small>6 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="phd"><div class="al-name"><strong>Nurul A’in bt Nadzri</strong><span class="lvl lvl-phd">PhD</span></div><div class="al-title">An Orthogonal Multi-Frequency Eddy Current Technique for Simultaneous Horizontal and Vertical Crack Evaluation in Steel Components</div></li>
+            <li data-group="phd"><div class="al-name"><strong>Zulkifly Aziz</strong><span class="lvl lvl-phd">PhD</span></div><div class="al-title">Loosely Coupled Wireless Power Transfer for LED-Based Photocatalytic Reactor using Inductive Load-Matched Class-E Inverter</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Fakhrul Izwan bin Awang Mat</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Study Design of Resistivity and Permeability Measurement Techniques for Steel Components</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Muhamad Ridwan Arif bin Rosman</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Investigation of Energy Transfer Performance of Multiple Loosely-Coupled Receiver in a Fluidized Photocatalyst Reactor Prototype</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Mohamad Afiq Mukhris bin Abdul Halim</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Moisture Content and Temperature Monitoring System for Paddy Seed Production Process</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Abdul Muhaimin bin Abdull Sulaiman</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Development of Temperature Calibration Chamber for Capacitance Sensors</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2023">
+          <h3 class="yg-head"><span>2023</span><small>5 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Ahmad Danial Aiman bin Mohamad Aslan</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Energy Transfer Performance of Wireless Power Receiver in Fluidized Photocatalyst Reactor using Computational Fluid Dynamics (CFD) Simulation</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Lim Sheng Zheng</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Study to Improve Magnetic Force of a Compact Magnetic Patch for Hole Leakage Sealing in Mild-Steel Pipelines</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Nur Ain binti Hasan</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Moisture Content and Temperature Monitoring System for Paddy Seed Production Process</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Mohamad Dennis Ramadhan bin Yusmira Harison</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Smart Dryer Chamber Paddy Seed</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Muhammad Nazhan bin Mohd Shafie</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Development of Proximity Sensing System for Home Window Security</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2022">
+          <h3 class="yg-head"><span>2022</span><small>6 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Muhamad Hasif bin Azman</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Magnetic Core Evaluation Technique using Magnetic Coupling Technique</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Norsyuhada Maisara binti Md Sobri</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Investigation of Energy Transfer Performance of Wireless Power Receiver in a Fluidized Photocatalyst Reactor Prototype</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Ummi Sabihah binti Mohd Yusdi</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Corrosion Evaluation using Electromagnetic Technique in Non-Destructive Test Application</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Muhammad Azri bin Ahmad</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Drift/Sensitivity Compensation Technique of Humidity and Temperature Sensor for Monitoring Paddy Seed Quality</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Muhammad Norakmal bin Mohd Adzhar</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">Development of Magnetic Force Estimation Technique using Field Density for Magnetic Patch</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Abang Muhammad Arsyad bin Abang Musa</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Magnetic Estimator Force System</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2021">
+          <h3 class="yg-head"><span>2021</span><small>3 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="masters"><div class="al-name"><strong>Mohd Aufa Hadi Putera bin Zaini</strong><span class="lvl lvl-masters">MSc (Research)</span></div><div class="al-title">Development of Non-Saturated Differential Magnetic Probe for Evaluation of Sub-Millimeter Backside Slits on Carbon Steel Plate</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Lim Sin Yin</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Investigation of Power Transfer Characteristics of Inductive Receivers based on LED Loads in Wireless Photocatalytic Reactor</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Tee Xian Wei</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Development of Magnetic Switch Patch Mechanism for Hole Leakage in Mild Steel Pipeline</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2020">
+          <h3 class="yg-head"><span>2020</span><small>5 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Ahmed Mohammed Abdullah Al Attas</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Evaluation of Inductive Power Transfer using Class-E Inverter for Wireless LED Source in Photochemical Reactor</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Lou Jing Hung</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Development of Magnetic Patch for Hole Leakage in Mild-Steel Pipelines</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Tsen Yun Pong</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">A Simulation of Magnetic Flux Leakage Method for Non-Destructive Application</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Ahmad Aiman Safwan bin Zakaria</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">High Speed Data Acquisition System using Raspberry Pi and Arduino</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Nazrul Azli bin Razali</strong><span class="lvl lvl-ug">B.Eng.Tech. FYP</span></div><div class="al-title">High-Speed Data Acquisition System using Raspberry Pi and ADC Unit</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2019">
+          <h3 class="yg-head"><span>2019</span><small>8 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="masters"><div class="al-name"><strong>Nazatul Sharreena binti Suhaimi</strong><span class="lvl lvl-masters">MSc (Research)</span></div><div class="al-title">Development of a Sensitive AC Magnetometer for Investigation of the Magnetic Nanoparticles Characteristics</div></li>
+            <li data-group="masters"><div class="al-name"><strong>Nurul A’in bt Nadzri</strong><span class="lvl lvl-masters">MSc (Research)</span></div><div class="al-title">Development of a Small Eddy Current Probe for Non-Destructive Test of Steel</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Chan Jia Ze</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Evaluation of Inductive Power Transfer using H-Bridge Switching Mechanism for Wireless LED Source in Photocatalyst Reactor</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Liew Chin Wei</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Multi-Channel Eddy Current Test Probe using LabVIEW based Phase Sensitive Detection for NDT Applications</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Roszitaida binti Adzemin</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Evaluation of Inductive Power Transfer Characteristics based on H-Bridge Arduino Controller for RGB (Red Green Blue) LED Light Source</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Tan Mei Hua</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Study of Magnetic Response of Magnetic Nanoparticles under Different Magnetization Angle</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Ahmad Zul Harith bin Mohd Zulkefli</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Mobile Magnetic Flux Leakage Probe</div></li>
+            <li data-group="diploma"><div class="al-name"><strong>Muhammad Yusuf bin Shamsuddin</strong><span class="lvl lvl-diploma">Diploma FYP</span></div><div class="al-title">Mobile Magnetic Flux Leakage Probe</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2018">
+          <h3 class="yg-head"><span>2018</span><small>2 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Low Kai Wen</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Automation of Sample Insertion Mechanism and Development of Preamplifier for an Inductive AC Magnetometer</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Muhammad Syafie bin Azman</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">A Non-Saturated Magnetic Flux Leakage Testing System for Non Destructive Test Application</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2017">
+          <h3 class="yg-head"><span>2017</span><small>3 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Ahmad Zahir Irsyad bin Razak</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Development of AC and DC Drive Coils for Magnetic Particle Imaging System</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Mohd Aufa Hadi Putera bin Zaini</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Automatic Switching of Resonant Circuit for AC Magnetometer using LabVIEW</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Syamimi binti Abdul Ghani</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Development of Metal’s Defect Evaluation System using Magnetic Method</div></li>
+          </ul>
+        </section>
+        <section class="year-group" data-year="2016">
+          <h3 class="yg-head"><span>2016</span><small>3 graduates</small></h3>
+          <ul class="alumni-list">
+            <li data-group="ug"><div class="al-name"><strong>Chai Kar Hou</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Vehicle Parking Detection System using Magnetic Sensor</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Nur Famieza bt Zulkifli</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Coil Design for Magnetometer System</div></li>
+            <li data-group="ug"><div class="al-name"><strong>Nurul A’in bt Nadzri</strong><span class="lvl lvl-ug">B.Eng. FYP</span></div><div class="al-title">Detection of Metallic Contaminants in Food Products in Industry’s Lines</div></li>
+          </ul>
+        </section>
+    </section>
+
+    <section class="m-section" id="journeys">
+      <div class="section-head"><span class="eyebrow">Growing with the lab</span><h2>From final year project to PhD</h2><p>Several members continued their studies in the group after their final year project.</p></div>
+      <div class="journeys">
+        <div class="journey"><strong>Nurul A’in bt Nadzri</strong><div class="j-steps"><span class="j-step"><b>2016</b> B.Eng. FYP</span><i class="fa-solid fa-arrow-right"></i><span class="j-step"><b>2019</b> MSc (Research)</span><i class="fa-solid fa-arrow-right"></i><span class="j-step"><b>2024</b> PhD</span></div></div>
+        <div class="journey"><strong>Mohd Aufa Hadi Putera bin Zaini</strong><div class="j-steps"><span class="j-step"><b>2017</b> B.Eng. FYP</span><i class="fa-solid fa-arrow-right"></i><span class="j-step"><b>2021</b> MSc (Research)</span><i class="fa-solid fa-arrow-right"></i><span class="j-step"><b>2025</b> PhD</span></div></div>
+        <div class="journey"><strong>Muhamad Hasif Azman</strong><div class="j-steps"><span class="j-step"><b>2022</b> B.Eng. FYP</span><i class="fa-solid fa-arrow-right"></i><span class="j-step"><b>2026</b> MSc (Research) &middot; ongoing</span></div></div>
+      </div>
+    </section>
+
+    <div class="cta-small card">
+      <div><h3>Interested in joining?</h3><p>We welcome prospective Master's and PhD students in magnetic sensing, NDT and instrumentation.</p></div>
+      <a class="btn btn-primary" href="contact.html">Contact us <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#0b2a4a"/><g fill="none" stroke="#8fd6df" stroke-width="1.6" stroke-linecap="round"><path d="M20 20c0-6 10-7 11 0s-11 6-11 0"/><path d="M20 20c0-6-10-7-11 0s11 6 11 0"/><path d="M20 20c0-10 15-11 15 0s-15 10-15 0" opacity=".5"/><path d="M20 20c0-10-15-11-15 0s15 10 15 0" opacity=".5"/></g><rect x="15.5" y="17.6" width="9" height="4.8" rx="1.4" fill="#fff"/><rect x="20" y="17.6" width="4.5" height="4.8" rx="1.4" fill="#0e8a9a"/></svg><strong>AMES</strong></div>
+        <p>Advanced Metrology and Sensing Group: Electro-Magnetic Measurement Laboratory.<br>
+        Faculty of Electrical &amp; Electronics Engineering Technology (FTKEE),<br>
+        Universiti Malaysia Pahang Al-Sultan Abdullah, 26600 Pekan, Pahang, Malaysia.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="footer-links">
+          <li><a href="researchers.html">Researchers</a></li>
+          <li><a href="members.html">Lab members</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="news.html">News</a></li>
+          <li><a href="contact.html">Contact &amp; joining</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p>Assoc. Prof. Ts. Dr. Mohd Mawardi Saari<br>mmawardi[at]umpsa.edu.my</p>
+        <div class="footer-social">
+          <a href="https://scholar.google.com/citations?user=1C5nBuAAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Google Scholar"><i class="fa-solid fa-graduation-cap"></i></a>
+          <a href="https://orcid.org/0000-0002-3049-5548" target="_blank" rel="noopener" aria-label="ORCID"><i class="fa-brands fa-orcid"></i></a>
+          <a href="https://www.linkedin.com/in/m-mawardi-saari-319bbb84/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="https://github.com/MMSaari" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span class="footer-year">2026</span> Advanced Metrology and Sensing Group (AMES), FTKEE UMPSA</span>
+      <span>Universiti Malaysia Pahang Al-Sultan Abdullah</span>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+  <script>
+    // Level filter: hides members, empty year groups and empty sections.
+    document.querySelectorAll('.chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var f = chip.dataset.filter;
+        document.querySelectorAll('.chip').forEach(function (c) { c.classList.toggle('active', c === chip); });
+        document.querySelectorAll('[data-group]').forEach(function (el) { el.hidden = f !== 'all' && el.dataset.group !== f; });
+        document.querySelectorAll('.year-group').forEach(function (g) { g.hidden = !g.querySelector('li:not([hidden])'); });
+        var anyCurrent = document.querySelector('.member-card:not([hidden])');
+        document.querySelector('#current .empty-note').hidden = !!anyCurrent;
+      });
+    });
+  </script></body>
+</html>
