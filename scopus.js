@@ -4,7 +4,7 @@
 const SCOPUS_SOURCES = {
   mawardi: { csv: 'scopus-mawardi.csv', scopusId: '57220107330' },
   nurulain: { csv: 'scopus-nurulain.csv', scopusId: '57201859397' },
-  yasmin: { csv: 'scopus-yasmin.csv', scopusId: '57203353903' }
+  yasmin: { csv: 'scopus-yasmin.csv', scopusId: '57193422873' }
 };
 
 // Splits CSV text into rows of fields. Handles quoted fields, escaped quotes ("")
