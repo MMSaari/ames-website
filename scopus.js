@@ -58,7 +58,8 @@ function parseScopusCSV(text) {
 
 async function loadScopus(key) {
   const src = SCOPUS_SOURCES[key];
-  const res = await fetch(src.csv);
+  // no-cache: always check for a newer CSV, so updated data shows straight away
+  const res = await fetch(src.csv, { cache: 'no-cache' });
   if (!res.ok) throw new Error(`Could not load ${src.csv} (HTTP ${res.status})`);
   return parseScopusCSV(await res.text());
 }
