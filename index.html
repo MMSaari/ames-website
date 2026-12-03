@@ -35,19 +35,6 @@
       .hero-art { display: none; }
     }
 
-    /* ---------- Stats ---------- */
-    .stats-wrap { margin-top: -40px; position: relative; z-index: 2; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
-    .stat { padding: 24px 20px; text-align: center; }
-    .stat + .stat { border-left: 1px solid var(--line); }
-    .stat-num { font-family: var(--serif); font-size: 2.1rem; font-weight: 700; color: var(--navy); line-height: 1.1; }
-    .stat-label { color: var(--muted); font-size: .88rem; margin-top: 4px; }
-    @media (max-width: 700px) {
-      .stats { grid-template-columns: 1fr 1fr; }
-      .stat:nth-child(3) { border-left: none; }
-      .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
-    }
-
     /* ---------- About ---------- */
     .about { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
     .about p { font-size: 1.04rem; }
@@ -158,16 +145,6 @@
         </svg>
       </div>
     </section>
-
-    <!-- ===================== Stats ===================== -->
-    <div class="container stats-wrap">
-      <div class="stats" aria-label="Group at a glance">
-        <div class="stat"><div class="stat-num" id="stat-pubs">190</div><div class="stat-label">Scopus publications</div></div>
-        <div class="stat"><div class="stat-num" id="stat-cites">1,646</div><div class="stat-label">Scopus citations</div></div>
-        <div class="stat"><div class="stat-num">5</div><div class="stat-label">Industry-funded projects</div></div>
-        <div class="stat"><div class="stat-num">3</div><div class="stat-label">Recent PhD graduates</div></div>
-      </div>
-    </div>
 
     <!-- ===================== About ===================== -->
     <section class="section">
@@ -337,21 +314,5 @@
     </div>
   </footer>
   <script src="site.js"></script>
-  <script src="scopus.js?v=2"></script>
-  <script>
-    // Group totals from the Scopus exports, counting papers shared by several members once.
-    Promise.all(['mawardi', 'nurulain', 'yasmin'].map(k => loadScopus(k).catch(() => [])))
-      .then(lists => {
-        const seen = new Map();
-        lists.flat().forEach(p => {
-          const key = (p.doi || p.title).toLowerCase().replace(/[^a-z0-9]/g, '');
-          if (!seen.has(key)) seen.set(key, p);
-        });
-        const pubs = [...seen.values()];
-        if (!pubs.length) return;
-        document.getElementById('stat-pubs').textContent = pubs.length.toLocaleString();
-        document.getElementById('stat-cites').textContent = pubs.reduce((s, p) => s + p.citedBy, 0).toLocaleString();
-      });
-  </script>
 </body>
 </html>
